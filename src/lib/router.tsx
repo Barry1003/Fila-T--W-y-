@@ -12,18 +12,6 @@ import NextLink from 'next/link';
 import { useParams as useNextParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 
-import { usePageTransition } from './PageTransition';
-
-function shouldSkipLoader(to: string) {
-  const path = to.split('?')[0];
-  return (
-    path.startsWith('/console') ||
-    path.startsWith('/account') ||
-    path === '/cart' ||
-    path === '/checkout'
-  );
-}
-
 type AnchorProps = Omit<ComponentProps<typeof NextLink>, 'href' | 'children' | 'className' | 'style'>;
 
 type LinkProps = AnchorProps & {
@@ -34,20 +22,8 @@ type LinkProps = AnchorProps & {
 };
 
 export function Link({ to, children, className, style, onClick, ...rest }: LinkProps) {
-  const { startTransition } = usePageTransition();
-  const pathname = usePathname();
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (onClick) onClick(e);
-    if (!e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
-      if (to && to !== pathname && !shouldSkipLoader(to)) {
-        startTransition();
-      }
-    }
-  };
-
   return (
-    <NextLink href={to} className={className} style={style} onClick={handleClick} {...rest}>
+    <NextLink href={to} className={className} style={style} onClick={onClick} {...rest}>
       {children}
     </NextLink>
   );
@@ -68,23 +44,12 @@ export function NavLink({ to, end, children, className, style, onClick, ...rest 
   const pathname = usePathname() ?? '/';
   const isActive = end || to === '/' ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
   const state: ActiveState = { isActive };
-  const { startTransition } = usePageTransition();
-
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (onClick) onClick(e);
-    if (!e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
-      if (to && to !== pathname && !shouldSkipLoader(to)) {
-        startTransition();
-      }
-    }
-  };
-
   return (
     <NextLink
       href={to}
       className={typeof className === 'function' ? className(state) : className}
       style={typeof style === 'function' ? style(state) : style}
-      onClick={handleClick}
+      onClick={onClick}
       {...rest}
     >
       {typeof children === 'function' ? children(state) : children}
@@ -95,17 +60,7 @@ export function NavLink({ to, end, children, className, style, onClick, ...rest 
 /** Returns a `navigate('/path')` function, mirroring react-router's hook. */
 export function useNavigate() {
   const router = useRouter();
-  const pathname = usePathname();
-  const { startTransition } = usePageTransition();
-
-  return (to: string) => {
-    // Skip the intro when we are already where we are going, or if it's a fast-path route
-    // (like cart, console, or account) where a branded loader is disruptive.
-    if (to.split('?')[0] !== pathname && !shouldSkipLoader(to)) {
-      startTransition();
-    }
-    router.push(to);
-  };
+  return (to: string) => router.push(to);
 }
 
 /** Returns the current pathname in a react-router shaped object. */

@@ -58,7 +58,7 @@ export default function Home({ content, products, collections }: HomeProps) {
 
       {/* ── TRUST SIGNALS ── */}
       <div className="reveal" style={{ borderTop: '1px solid rgba(43,35,32,0.09)', borderBottom: '1px solid rgba(43,35,32,0.09)', backgroundColor: C.cream }}>
-        <div className="trust-row max-w-[960px] mx-auto py-11 px-10 grid grid-cols-3 gap-8">
+        <div className="trust-row max-w-[960px] mx-auto py-11 page-gutter grid grid-cols-3 gap-8">
           {[
             { icon: <ShieldIcon />, lbl: 'Clear & Secure Checkout', href: '/escrow-protection' },
             { icon: <BadgeIcon />,  lbl: 'Quality Guaranteed' },
@@ -85,7 +85,7 @@ export default function Home({ content, products, collections }: HomeProps) {
 
       {/* ── SHOP BY CATEGORY ── */}
       {tiles.length > 0 && (
-      <section className="section-pad pt-16 px-10 pb-16 max-w-[1440px] mx-auto">
+      <section className="section-pad section-space pt-16 page-gutter pb-16 max-w-[1440px] mx-auto">
         <div className="reveal mb-11">
           <div className="mb-3" style={{ ...label, color: C.gold, fontSize: '0.62rem', letterSpacing: '0.2em' }}>Browse the House</div>
           <h2 className="m-0" style={{ fontFamily: DISPLAY, fontSize: 'clamp(1.875rem, 3.2vw, 2.75rem)', fontWeight: 400, letterSpacing: '-0.022em', color: C.charcoal }}>
@@ -123,7 +123,7 @@ export default function Home({ content, products, collections }: HomeProps) {
 
       {/* ── NEW IN ── */}
       {newIn.length > 0 && (
-      <section className="section-pad pt-0 px-10 pb-16 max-w-[1440px] mx-auto">
+      <section className="section-pad section-space-bottom pt-0 page-gutter pb-16 max-w-[1440px] mx-auto">
         <div className="reveal flex items-baseline justify-between mb-11">
           <h2 className="m-0" style={{ fontFamily: DISPLAY, fontSize: 'clamp(1.875rem, 3.2vw, 2.75rem)', fontWeight: 400, letterSpacing: '-0.022em', color: C.charcoal }}>New In.</h2>
           <Link to="/shop" className="no-underline" style={{ ...label, color: C.indigo, fontSize: '0.65rem' }}>View All →</Link>
@@ -164,12 +164,12 @@ export default function Home({ content, products, collections }: HomeProps) {
       )}
 
       {/* ── OUR CRAFTSMANSHIP ── */}
-      <section className="section-pad py-16 px-10" style={{ backgroundColor: 'rgba(122,46,56,0.035)', borderTop: '1px solid rgba(43,35,32,0.08)', borderBottom: '1px solid rgba(43,35,32,0.08)' }}>
+      <section className="section-pad section-space py-16 page-gutter" style={{ backgroundColor: 'rgba(122,46,56,0.035)', borderTop: '1px solid rgba(43,35,32,0.08)', borderBottom: '1px solid rgba(43,35,32,0.08)' }}>
         <div className="max-w-[1200px] mx-auto">
           <h2 className="reveal mb-11" style={{ fontFamily: DISPLAY, fontSize: 'clamp(1.875rem, 3.2vw, 2.75rem)', fontWeight: 400, letterSpacing: '-0.022em', color: C.charcoal }}>Our Craftsmanship.</h2>
           <div className="craftsmanship-grid grid grid-cols-3 gap-6">
             {craftsmanship.map((c, i) => (
-              <div key={c.heading} className="reveal p-10" data-delay={String(i + 1) as "1" | "2" | "3"} style={{ backgroundColor: C.cream, border: '1px solid rgba(43,35,32,0.08)' }}>
+              <div key={c.heading} className="craftsmanship-card reveal p-10" data-delay={String(i + 1) as "1" | "2" | "3"} style={{ backgroundColor: C.cream, border: '1px solid rgba(43,35,32,0.08)' }}>
                 <div className="w-13 h-13 rounded-full flex items-center justify-center mb-6" style={{ backgroundColor: c.color, color: C.cream, fontSize: '1.1rem' }}>{c.icon}</div>
                 <div className="mb-3.5" style={{ fontFamily: DISPLAY, fontSize: '1.2rem', fontWeight: 400, color: C.charcoal, letterSpacing: '-0.01em' }}>{c.heading}</div>
                 <p className="m-0" style={{ fontFamily: UI, fontSize: '0.875rem', lineHeight: 1.75, color: 'rgba(43,35,32,0.7)' }}>{c.body}</p>
@@ -180,7 +180,7 @@ export default function Home({ content, products, collections }: HomeProps) {
       </section>
 
       {/* ── OUR STORY ── */}
-      <section className="section-pad max-w-[1440px] mx-auto py-20 px-10">
+      <section className="section-pad section-space max-w-[1440px] mx-auto py-20 page-gutter">
         <div className="story-grid grid grid-cols-2 gap-24 items-center">
           <div className="reveal-left relative aspect-[4/5] overflow-hidden" style={{ backgroundColor: '#c8beb5' }}>
             <img src={content.story.imageUrl} alt="" className="w-full h-full object-cover block" style={{ objectPosition: 'center 30%' }} />
@@ -196,7 +196,7 @@ export default function Home({ content, products, collections }: HomeProps) {
                 {para}
               </p>
             ))}
-            <Link to="/about" className="shimmer-cta inline-block no-underline py-3.5 px-8" style={{ backgroundColor: C.maroon, color: C.cream, ...label, fontSize: '0.65rem', letterSpacing: '0.14em' }}>
+            <Link to="/about" className="shimmer-cta inline-block no-underline mt-6 py-3.5 px-8" style={{ backgroundColor: C.maroon, color: C.cream, ...label, fontSize: '0.65rem', letterSpacing: '0.14em' }}>
               Our Story
             </Link>
           </div>

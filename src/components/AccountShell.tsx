@@ -163,7 +163,7 @@ export default function AccountShell({
         </nav>
       </div>
 
-      <div className="account-layout max-w-[1440px] mx-auto py-12 px-10 grid grid-cols-[240px_1fr] gap-12 items-start">
+      <div className="account-layout max-w-[1440px] mx-auto py-12 page-gutter grid grid-cols-[240px_minmax(0,1fr)] gap-12 items-start">
 
         {/* ── Sidebar ────────────────────────────────────── */}
         <aside className="account-sidebar-col">

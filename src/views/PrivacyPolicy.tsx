@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="pb-24" style={{ backgroundColor: C.cream, minHeight: '100vh' }}>
       {/* ── Header ───────────────────────────────────────── */}
-      <div className="pt-[4.5rem] px-10 pb-12" style={{ backgroundColor: '#fff', borderBottom: `1px solid rgba(43,35,32,0.08)` }}>
+      <div className="pt-[4.5rem] page-gutter pb-12" style={{ backgroundColor: '#fff', borderBottom: `1px solid rgba(43,35,32,0.08)` }}>
         <div className="max-w-[820px] mx-auto text-center">
           <div className="mb-3.5" style={{ ...label, fontSize: '0.62rem', color: C.gold, letterSpacing: '0.18em' }}>
             Legal
@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
       </div>
 
       {/* ── Content ──────────────────────────────────────── */}
-      <div className="max-w-[820px] mx-auto pt-16 px-10 pb-8" style={{ fontFamily: UI, color: C.charcoal, lineHeight: 1.7 }}>
+      <div className="max-w-[820px] mx-auto pt-16 page-gutter pb-8" style={{ fontFamily: UI, color: C.charcoal, lineHeight: 1.7 }}>
         <h2 className="mb-4" style={{ fontFamily: DISPLAY, fontSize: '1.4rem', fontWeight: 500, color: C.charcoal, letterSpacing: '-0.01em' }}>
           1. Introduction
         </h2>

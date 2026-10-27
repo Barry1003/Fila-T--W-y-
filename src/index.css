@@ -2,6 +2,38 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import 'tailwindcss';
 
+/* Shared page spacing keeps storefront edges aligned at every breakpoint. */
+:root {
+  --page-gutter: 2.5rem;
+  --section-space: clamp(2.5rem, 5vw, 4rem);
+}
+
+.page-gutter,
+.section-pad {
+  padding-inline: var(--page-gutter) !important;
+}
+
+.section-space,
+.about-section {
+  padding-block: var(--section-space) !important;
+}
+
+.section-space-bottom {
+  padding-bottom: var(--section-space) !important;
+}
+
+@media (max-width: 1000px) {
+  :root { --page-gutter: 1.75rem; }
+}
+
+@media (max-width: 640px) {
+  :root { --page-gutter: 1.25rem; }
+}
+
+@media (max-width: 560px) {
+  :root { --page-gutter: 1rem; }
+}
+
 html,
 body {
   height: 100%;
@@ -41,6 +73,16 @@ body {
   color: #2b2320 !important;
   border-color: transparent !important;
 }
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Keep prices aligned when product names occupy different numbers of lines. */
+.product-card > :nth-last-child(2) { margin-bottom: 0.5rem; }
+.product-card > :last-child { margin-top: auto; }
 
 /* Product image scale */
 .product-card:hover .product-img {
@@ -395,8 +437,8 @@ body {
 
 @media (max-width: 640px) {
   .trust-row {
-    grid-template-columns: 1fr !important;
-    gap: 1.5rem !important;
+    padding: 1.5rem var(--page-gutter);
+    gap: 0.75rem;
   }
 
   .cat-grid {
@@ -404,8 +446,11 @@ body {
   }
 
   .footer-cols {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2rem 1.5rem;
   }
+
+  .footer-cols > :last-child { grid-column: 1 / -1; }
 
   /* Let the single column shrink to the container: a plain 1fr track keeps its
      min-content floor, which the newsletter input row pushed past the viewport
@@ -468,7 +513,7 @@ body {
 .nav-bar {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 var(--page-gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -491,181 +536,39 @@ body {
   margin-top: 0.25rem;
 }
 
-/* ── Global Page Loader ─────────────────────────────────────────────────────── */
-
-.global-page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  /* Royal-maroon radial splash. */
-  background: radial-gradient(ellipse at center, #64111d 0%, #61101a 50%, #440911 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.25s ease, visibility 0.25s;
-}
-
-.global-page-loader.fade-out {
-  opacity: 0;
-  visibility: hidden;
-}
-
-/* Vignette to sink the edges. */
-.loader-vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.6) 100%);
-}
-
-/* Floating golden dust specks. */
-.loader-dust {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.25;
-}
-.loader-dust span {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #d4af37;
-  filter: blur(1px);
-  animation: loader-dust-pulse 3s ease-in-out infinite;
-}
-.loader-dust span:nth-child(1) { top: 25%; left: 20%; background: #f7e096; }
-.loader-dust span:nth-child(2) { top: 75%; right: 25%; animation-delay: 1s; }
-.loader-dust span:nth-child(3) { top: 33%; right: 33%; background: #fff3ce; animation-delay: 2s; }
-.loader-dust span:nth-child(4) { bottom: 25%; left: 33%; animation-delay: 1.5s; }
-@keyframes loader-dust-pulse {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 1; }
-}
-
-/* Centre content. */
-.loader-content {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 32rem;
-  padding: 0 1.5rem;
-  text-align: center;
-  animation: loader-content-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-}
-@keyframes loader-content-in {
-  from { opacity: 0; transform: scale(0.94); }
-  to { opacity: 1; transform: none; }
-}
-
-.loader-logo-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.75rem;
-}
-
-/* Ambient golden glow behind the logo. */
-.loader-glow {
-  position: absolute;
-  width: 18rem;
-  height: 18rem;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(48px);
-  background: radial-gradient(circle, #d4af37 0%, #61101a 65%, transparent 85%);
-  animation: loader-luxury-glow 3.5s ease-in-out infinite;
-}
-@keyframes loader-luxury-glow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.75; transform: scale(1.08); }
-}
-
-.loader-logo {
-  position: relative;
-  z-index: 1;
-  width: 18rem;
-  max-width: 85vw;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.75));
-  animation: loader-logo-in 0.8s ease-out both;
-}
-@keyframes loader-logo-in {
-  from { opacity: 0; transform: scale(0.94); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-/* Progress bar. */
-.loader-progress {
-  width: 100%;
-  max-width: 20rem;
-  margin-top: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.loader-progress-track {
-  width: 100%;
-  height: 2.5px;
-  background: #2e0910;
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  border-radius: 100px;
-  overflow: hidden;
-  position: relative;
-}
-.loader-progress-bar {
-  height: 100%;
-  background: linear-gradient(to right, #aa771c, #fae5a2, #d4af37);
-  position: relative;
-  transition: width 0.15s linear;
-}
-.loader-progress-pip {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 8px #fae5a2;
-}
-.loader-progress-meta {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 0.625rem;
-}
-.loader-status {
-  font-family: 'Fraunces', Georgia, serif;
-  font-style: italic;
-  font-size: 0.875rem;
-  letter-spacing: 0.08em;
-  color: #f5e6c4;
-}
-.loader-percent {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #d4af37;
-}
-
 /* ── Loading skeletons ──────────────────────────────────────────────────────── */
+
+.shop-promo-skeleton { height: 360px; }
+
+@media (max-width: 900px) {
+  .shop-promo-skeleton { height: 620px; }
+}
+
+@media (max-width: 560px) {
+  .shop-promo-skeleton { height: 480px; }
+}
 
 .skeleton-page {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 2.5rem 2rem;
+  padding: 2rem var(--page-gutter);
+}
+
+.route-loading {
+  opacity: 0;
+  animation: loading-reveal 0.15s ease 0.18s forwards;
+}
+
+@keyframes loading-reveal { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loading { opacity: 1; animation: none; }
+  .skeleton::after { animation: none !important; }
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .skeleton {
@@ -1407,7 +1310,7 @@ body {
 
   .account-layout {
     grid-template-columns: 1fr !important;
-    padding: 1.75rem 1.25rem !important;
+    padding-block: 1.75rem !important;
     gap: 1.5rem !important;
   }
 
@@ -1418,7 +1321,7 @@ body {
 
 @media (max-width: 560px) {
   .account-mobile-nav { top: 62px; }
-  .account-layout { padding: 1.5rem 1rem !important; }
+  .account-layout { padding-block: 1.5rem !important; }
 }
 
 /* ── Home page mobile ───────────────────────────────────────────────────────── */
@@ -1452,10 +1355,6 @@ body {
     grid-template-columns: 1fr !important;
   }
 
-  .section-pad {
-    padding-left: 1.25rem !important;
-    padding-right: 1.25rem !important;
-  }
 }
 
 /* ── Custom Order page mobile ───────────────────────────────────────────────── */
@@ -1711,7 +1610,7 @@ body {
 .promo-carousel {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 1.75rem 2.5rem 0;
+  padding: 1.5rem var(--page-gutter) 0;
 }
 
 .promo-viewport {
@@ -1858,7 +1757,7 @@ body {
 }
 
 @media (max-width: 900px) {
-  .promo-carousel { padding: 1.25rem 1.25rem 0; }
+  .promo-carousel { padding: 1.25rem var(--page-gutter) 0; }
 
   /* Image on top, copy beneath — the side gradient would cut the image in half. */
   .promo-slide { grid-template-columns: 1fr; min-height: 0; }
@@ -1870,9 +1769,9 @@ body {
 }
 
 @media (max-width: 560px) {
-  .promo-carousel { padding: 1rem 1rem 0; }
+  .promo-carousel { padding: 1rem var(--page-gutter) 0; }
   .promo-body { padding: 1.25rem 1.15rem 1.75rem; }
-  .promo-media { height: 260px; }
+  .promo-media { height: 200px; }
 }
 
 /* ── Custom order request ───────────────────────────────────────────────────── */
@@ -1880,7 +1779,7 @@ body {
 .custom-masthead {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 4rem 2.5rem;
+  padding: 3rem var(--page-gutter);
 }
 
 .custom-help-link {
@@ -1908,25 +1807,25 @@ body {
 .custom-steps {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 3rem 2.5rem 0;
+  padding: 2rem var(--page-gutter) 0;
 }
 
 .custom-form {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 3rem 2.5rem 5rem;
+  padding: 2rem var(--page-gutter) var(--section-space);
 }
 
 @media (max-width: 900px) {
-  .custom-masthead { padding: 2.75rem 1.25rem; }
-  .custom-steps { padding: 2rem 1.25rem 0; }
-  .custom-form { padding: 2rem 1.25rem 3.5rem; }
+  .custom-masthead { padding: 2.75rem var(--page-gutter); }
+  .custom-steps { padding: 2rem var(--page-gutter) 0; }
+  .custom-form { padding: 2rem var(--page-gutter) 3.5rem; }
 }
 
 @media (max-width: 560px) {
-  .custom-masthead { padding: 2.25rem 1rem; }
-  .custom-steps { padding: 1.5rem 1rem 0; }
-  .custom-form { padding: 1.5rem 1rem 3rem; }
+  .custom-masthead { padding: 2.25rem var(--page-gutter); }
+  .custom-steps { padding: 1.5rem var(--page-gutter) 0; }
+  .custom-form { padding: 1.5rem var(--page-gutter) 3rem; }
 }
 
 /* ── Collection pages ───────────────────────────────────────────────────────── */
@@ -1934,7 +1833,7 @@ body {
 .collection-masthead {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 4rem 2.5rem;
+  padding: 3rem var(--page-gutter);
 }
 
 .collection-jump {
@@ -1944,7 +1843,7 @@ body {
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
-  padding: 0.9rem 2.5rem;
+  padding: 0.9rem max(var(--page-gutter), calc((100vw - 1440px) / 2 + var(--page-gutter)));
   background: #FAF6F0;
   border-bottom: 1px solid rgba(43, 35, 32, 0.09);
 }
@@ -1974,20 +1873,20 @@ body {
 .collection-body {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 2.5rem 2.5rem 4rem;
+  padding: 2rem var(--page-gutter) var(--section-space);
 }
 
 @media (max-width: 900px) {
-  .collection-masthead { padding: 2.75rem 1.25rem; }
-  .collection-jump { padding: 0.75rem 1.25rem; }
-  .collection-body { padding: 2rem 1.25rem 3rem; }
+  .collection-masthead { padding: 2.75rem var(--page-gutter); }
+  .collection-jump { padding: 0.75rem var(--page-gutter); }
+  .collection-body { padding: 2rem var(--page-gutter) 3rem; }
 }
 
 @media (max-width: 560px) {
   .collection-jump { top: 62px; }
-  .collection-masthead { padding: 2.25rem 1rem; }
-  .collection-jump { padding: 0.7rem 1rem; }
-  .collection-body { padding: 1.5rem 1rem 2.5rem; }
+  .collection-masthead { padding: 2.25rem var(--page-gutter); }
+  .collection-jump { padding: 0.7rem var(--page-gutter); }
+  .collection-body { padding: 1.5rem var(--page-gutter) 2.5rem; }
 }
 
 /* ── Responsive grid utilities ──────────────────────────────────────────────── */
@@ -2026,7 +1925,7 @@ body {
 /* Collection product grid — like .rg-4 but stays two-up on phones rather than
    dropping to a single column, so a category still reads as a grid on mobile. */
 .collection-grid {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .collection-grid > * {
   min-width: 0;
@@ -2174,4 +2073,37 @@ svg {
     align-items: flex-start !important;
     gap: 1rem !important;
   }
+}
+
+/* Storefront page rhythm: compact headers and grids on phones. */
+.shop-layout { gap: 2.5rem; }
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.shop-layout > * { min-width: 0; }
+.pdp-grid > *, .story-grid > *, .new-in-grid > *, .shop-grid > * { min-width: 0; }
+.about-section .about-two-col { gap: clamp(2rem, 4vw, 4rem) !important; }
+.collection-body > section:last-child { margin-bottom: 0; }
+
+.site-footer { padding-block: var(--section-space) 2rem; }
+.footer-brand-row { margin-bottom: 2.5rem; padding-bottom: 2rem; }
+.footer-cols { margin-bottom: 2.5rem; }
+
+@media (max-width: 640px) {
+  .shop-heading { padding-block: 1.75rem 1.5rem; }
+  .shop-layout { padding-block: 1.5rem 3rem; }
+  .shop-grid, .new-in-grid, .collection-grid, .pdp-related-grid {
+    column-gap: 0.75rem !important;
+    row-gap: 1.75rem !important;
+  }
+  .pdp-grid { padding-block: 1.75rem 2.5rem; gap: 2rem !important; }
+  .story-grid { gap: 2rem !important; }
+  .craftsmanship-card { padding: 1.5rem; }
+  .about-panel, .about-section .spot-card, .about-section .values-grid > div {
+    padding: 1.5rem !important;
+  }
+  .section-pad > .reveal.mb-11, .section-pad h2.mb-11 { margin-bottom: 1.75rem; }
+  .site-footer { padding-top: 2.5rem; }
+  .footer-brand-row { margin-bottom: 2rem; padding-bottom: 1.5rem; }
+  .footer-cols { margin-bottom: 2rem; }
 }

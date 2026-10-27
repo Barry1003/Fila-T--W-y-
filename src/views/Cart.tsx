@@ -143,7 +143,7 @@ export default function Cart({ recommendations = [], shippingContent }: { recomm
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: C.cream }}>
-      <div className="max-w-[1440px] mx-auto pt-14 px-10 pb-24">
+      <div className="max-w-[1440px] mx-auto pt-14 page-gutter pb-24">
 
         {/* Page header */}
         <div className="mb-12 flex items-baseline gap-4 flex-wrap">

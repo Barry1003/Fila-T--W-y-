@@ -184,7 +184,7 @@ export default function About() {
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <div className="about-hero" style={{
         position: 'relative',
-        minHeight: 'clamp(520px, 82vh, 780px)',
+        minHeight: 'clamp(480px, 72vh, 680px)',
         backgroundColor: C.charcoal,
         overflow: 'hidden',
         display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
@@ -263,11 +263,11 @@ export default function About() {
       </div>
 
       {/* ── Founding Story ───────────────────────────────────────────── */}
-      <section style={{ maxWidth: '1440px', margin: '0 auto', padding: '8rem 2.5rem' }}>
-        <div className="about-two-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
+      <section className="about-section page-gutter" style={{ maxWidth: '1440px', margin: '0 auto', padding: '8rem 2.5rem' }}>
+        <div className="about-two-col rg-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
 
           {/* Decorative panel — replaces photo */}
-          <div className="reveal-left" style={{
+          <div className="about-panel reveal-left" style={{
             aspectRatio: '3/4', borderRadius: '10px',
             backgroundColor: '#1a1210',
             position: 'relative', overflow: 'hidden',
@@ -356,7 +356,7 @@ export default function About() {
       </section>
 
       {/* ── NEW: Founding Timeline (ivory contrast section) ──────────── */}
-      <section style={{ padding: '7rem 2.5rem 8rem', backgroundColor: C.cream }}>
+      <section className="about-section page-gutter" style={{ padding: '7rem 2.5rem 8rem', backgroundColor: C.cream }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 4.5rem' }}>
             <div style={{ ...label, fontSize: '0.62rem', color: C.gold, letterSpacing: '0.18em', justifyContent: 'center', display: 'flex' }}>
@@ -367,7 +367,7 @@ export default function About() {
             </h2>
           </div>
 
-          <div className="timeline-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', position: 'relative', padding: '0 1rem' }}>
+          <div className="timeline-row rg-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', position: 'relative', padding: '0 1rem' }}>
             <div aria-hidden="true" style={{ position: 'absolute', top: '8px', left: '6%', right: '6%', height: '1px', backgroundColor: 'rgba(43,35,32,0.15)' }} />
             {TIMELINE.map((t, i) => (
               <div key={t.year} className="reveal" data-delay={`${(i % 3) + 1}`} style={{ position: 'relative', textAlign: 'center' }}>
@@ -412,7 +412,7 @@ export default function About() {
       </div>
 
       {/* ── NEW: Artisan Spotlight cards ──────────────────────────────── */}
-      <section style={{ padding: '6rem 2.5rem', backgroundColor: C.cream }}>
+      <section className="about-section page-gutter" style={{ padding: '6rem 2.5rem', backgroundColor: C.cream }}>
         <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <div style={{ ...label, fontSize: '0.62rem', color: C.gold, letterSpacing: '0.18em', justifyContent: 'center', display: 'flex' }}>
@@ -422,7 +422,7 @@ export default function About() {
               Three workshops, one standard
             </h2>
           </div>
-          <div className="spotlight-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
+          <div className="spotlight-grid rg-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
             {SPOTLIGHT.map((s, i) => (
               <div key={s.initials} className="spot-card reveal" data-delay={`${i + 1}`} tabIndex={0} style={{
                 border: '1px solid rgba(43,35,32,0.1)', borderRadius: '10px',
@@ -451,8 +451,8 @@ export default function About() {
       </section>
 
       {/* ── Craftsmanship ────────────────────────────────────────────── */}
-      <section style={{ maxWidth: '1440px', margin: '0 auto', padding: '8rem 2.5rem' }}>
-        <div className="about-two-col about-reverse" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
+      <section className="about-section page-gutter" style={{ maxWidth: '1440px', margin: '0 auto', padding: '8rem 2.5rem' }}>
+        <div className="about-two-col about-reverse rg-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
 
           {/* Craft text */}
           <div className="reveal-left">
@@ -475,7 +475,7 @@ export default function About() {
           </div>
 
           {/* Process panel — replaces photo */}
-          <div className="reveal-right" style={{
+          <div className="about-panel reveal-right" style={{
             aspectRatio: '3/4', borderRadius: '10px',
             border: '1px solid rgba(43,35,32,0.08)',
             backgroundColor: '#fff',
@@ -531,7 +531,7 @@ export default function About() {
       </section>
 
       {/* ── NEW: Shipping Map ─────────────────────────────────────────── */}
-      <section style={{ backgroundColor: C.charcoal, padding: '7rem 2.5rem 6rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="about-section page-gutter" style={{ backgroundColor: C.charcoal, padding: '7rem 2.5rem 6rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: '1440px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <div style={{ ...label, fontSize: '0.62rem', color: C.gold, letterSpacing: '0.18em', justifyContent: 'center', display: 'flex' }}>
             Where We Ship
@@ -554,7 +554,7 @@ export default function About() {
       </section>
 
       {/* ── Founder Quote ────────────────────────────────────────────── */}
-      <section style={{
+      <section className="about-section page-gutter" style={{
         backgroundColor: C.maroon,
         padding: '7rem 2.5rem',
         position: 'relative', overflow: 'hidden',
@@ -596,7 +596,7 @@ export default function About() {
       </section>
 
       {/* ── Values ───────────────────────────────────────────────────── */}
-      <section style={{ padding: '8rem 2.5rem', backgroundColor: C.cream }}>
+      <section className="about-section page-gutter" style={{ padding: '8rem 2.5rem', backgroundColor: C.cream }}>
         <div style={{ maxWidth: '1440px', margin: '0 auto' }}>
 
           {/* Section header */}
@@ -612,7 +612,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="values-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0', border: '1px solid rgba(43,35,32,0.08)' }}>
+          <div className="values-grid rg-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0', border: '1px solid rgba(43,35,32,0.08)' }}>
             {VALUES.map((v, i) => (
               <div
                 key={v.num}
@@ -658,7 +658,7 @@ export default function About() {
       </section>
 
       {/* ── Closing CTA ──────────────────────────────────────────────── */}
-      <section style={{
+      <section className="about-section page-gutter" style={{
         backgroundColor: C.charcoal,
         padding: '7rem 2.5rem',
         textAlign: 'center',

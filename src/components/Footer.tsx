@@ -7,8 +7,8 @@ export default function Footer() {
   const [email, setEmail] = useState('');
 
   return (
-    <footer role="contentinfo" className="pt-[5.5rem] px-10 pb-10" style={{ backgroundColor: C.maroon, color: C.cream }}>
-      <div className="max-w-[1440px] mx-auto">
+    <footer role="contentinfo" className="site-footer page-gutter" style={{ backgroundColor: C.maroon, color: C.cream }}>
+      <div className="max-w-[1360px] mx-auto">
 
         {/* Brand row */}
         <div

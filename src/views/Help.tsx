@@ -162,7 +162,7 @@ export default function Help() {
     <div className="pb-24" style={{ backgroundColor: C.cream }}>
 
       {/* ── Header ───────────────────────────────────────── */}
-      <div className="pt-[4.5rem] px-10 pb-12" style={{ backgroundColor: '#fff', borderBottom: `1px solid rgba(43,35,32,0.08)` }}>
+      <div className="pt-[4.5rem] page-gutter pb-12" style={{ backgroundColor: '#fff', borderBottom: `1px solid rgba(43,35,32,0.08)` }}>
         <div className="max-w-[820px] mx-auto text-center">
           <div className="mb-3.5" style={{ ...label, fontSize: '0.62rem', color: C.gold, letterSpacing: '0.18em' }}>
             Help Centre
@@ -198,7 +198,7 @@ export default function Help() {
 
       {/* ── Topic category cards ──────────────────────────── */}
       {!searchQuery && (
-        <div className="max-w-[1440px] mx-auto pt-12 px-10">
+        <div className="max-w-[1440px] mx-auto pt-12 page-gutter">
           <div className="help-cat-grid grid grid-cols-4 gap-4">
             {FAQ_SECTIONS.map(sec => (
               <a
@@ -224,7 +224,7 @@ export default function Help() {
       )}
 
       {/* ── FAQ Accordion ─────────────────────────────────── */}
-      <div className="max-w-[820px] mx-auto pt-16 px-10 pb-8">
+      <div className="max-w-[820px] mx-auto pt-16 page-gutter pb-8">
         {searchQuery && filteredSections.length === 0 && (
           <div className="text-center py-12" style={{ fontFamily: UI, fontSize: '0.9rem', color: 'rgba(43,35,32,0.45)' }}>
             No results for "{searchQuery}" — try different keywords or browse the sections below.
@@ -236,7 +236,7 @@ export default function Help() {
       </div>
 
       {/* ── Contact block ─────────────────────────────────── */}
-      <div className="max-w-[1440px] mx-auto pt-8 px-10">
+      <div className="max-w-[1440px] mx-auto pt-8 page-gutter">
         <div className="pt-16" style={{ borderTop: `1px solid rgba(43,35,32,0.08)` }}>
           <div className="text-center mb-12">
             <h2 style={{ fontFamily: DISPLAY, fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', fontWeight: 500, color: C.charcoal, letterSpacing: '-0.02em', lineHeight: 1.15 }}>

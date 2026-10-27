@@ -196,7 +196,7 @@ function ArticleDetail({ article, onBack }: { article: Article; onBack: () => vo
           style={{ opacity: 0.75 }}
         />
         <div
-          className="absolute inset-0 flex flex-col justify-end py-12 px-10 max-w-[900px]"
+          className="absolute inset-0 flex flex-col justify-end py-12 page-gutter max-w-[900px]"
           style={{ background: 'linear-gradient(to top, rgba(43,35,32,0.88) 0%, rgba(43,35,32,0.2) 60%, transparent 100%)' }}
         >
           <CatTag cat={article.category} />
@@ -210,7 +210,7 @@ function ArticleDetail({ article, onBack }: { article: Article; onBack: () => vo
       </div>
 
       {/* Breadcrumb + back */}
-      <div className="max-w-[1440px] mx-auto pt-6 px-10">
+      <div className="max-w-[1440px] mx-auto pt-6 page-gutter">
         <nav className="flex items-center gap-2" style={{ fontFamily: UI, fontSize: '0.75rem', color: 'rgba(43,35,32,0.42)' }}>
           <button onClick={onBack} className="p-0 cursor-pointer flex items-center gap-[0.3rem]" style={{ background: 'none', border: 'none', color: 'rgba(43,35,32,0.42)', fontFamily: UI, fontSize: '0.75rem' }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
@@ -222,7 +222,7 @@ function ArticleDetail({ article, onBack }: { article: Article; onBack: () => vo
       </div>
 
       {/* Body */}
-      <div className="max-w-[760px] mx-auto pt-12 px-10 pb-20">
+      <div className="max-w-[760px] mx-auto pt-12 page-gutter pb-20">
         <p className="mb-10" style={{ fontFamily: UI, fontSize: '1.1rem', color: 'rgba(43,35,32,0.7)', lineHeight: 1.7, fontStyle: 'italic' }}>
           {article.excerpt}
         </p>
@@ -265,7 +265,7 @@ function ArticleDetail({ article, onBack }: { article: Article; onBack: () => vo
       {/* Related articles */}
       {related.length > 0 && (
         <div className="pt-16 pb-20" style={{ borderTop: `1px solid rgba(43,35,32,0.09)`, backgroundColor: '#fff' }}>
-          <div className="max-w-[1440px] mx-auto px-10">
+          <div className="max-w-[1440px] mx-auto page-gutter">
             <div className="mb-8" style={{ ...label, fontSize: '0.65rem', color: 'rgba(43,35,32,0.45)', letterSpacing: '0.16em' }}>
               Related Stories
             </div>
@@ -308,7 +308,7 @@ export default function Lookbook() {
     <div className="pb-24" style={{ backgroundColor: C.cream }}>
 
       {/* Page header */}
-      <div className="max-w-[1440px] mx-auto pt-16 px-10">
+      <div className="max-w-[1440px] mx-auto pt-16 page-gutter">
         <div className="mb-3" style={{ ...label, fontSize: '0.62rem', color: C.gold, letterSpacing: '0.18em' }}>
           Stories & Style
         </div>
@@ -339,7 +339,7 @@ export default function Lookbook() {
         {/* Deep gradient scrim — carries the moody editorial look and keeps the
             cream text legible from the bottom up. */}
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(29,23,20,0.94) 0%, rgba(29,23,20,0.55) 42%, rgba(29,23,20,0.12) 72%, transparent 100%)' }} />
-        <div className="lb-inner absolute inset-0 max-w-[1440px] mx-auto w-full px-10 flex flex-col justify-between py-12">
+        <div className="lb-inner absolute inset-0 max-w-[1440px] mx-auto w-full page-gutter flex flex-col justify-between py-12">
           {/* Date + read time pill */}
           <div className="self-end">
             <span className="rounded-[20px] py-[0.3rem] px-3" style={{ fontFamily: UI, fontSize: '0.7rem', color: 'rgba(250,246,240,0.7)', backgroundColor: 'rgba(43,35,32,0.4)', backdropFilter: 'blur(4px)' }}>
@@ -375,7 +375,7 @@ export default function Lookbook() {
       </div>
 
       {/* Rest of the page — back inside the padded column */}
-      <div className="max-w-[1440px] mx-auto px-10">
+      <div className="max-w-[1440px] mx-auto page-gutter">
         {/* Category pills */}
         <div className="flex gap-2 mb-10 flex-wrap">
           {CATEGORIES.map(cat => {

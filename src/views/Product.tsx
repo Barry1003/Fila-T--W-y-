@@ -394,7 +394,7 @@ export default function Product({ product, related, inWishlist = false, signedIn
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: C.cream }}>
-      <div className="max-w-[1440px] mx-auto px-10">
+      <div className="max-w-[1440px] mx-auto page-gutter">
 
         {/* ── Breadcrumb ── */}
         <nav className="pt-8 flex gap-2 items-center flex-wrap" style={{ ...label, fontSize: '0.565rem', color: 'rgba(43,35,32,0.38)', letterSpacing: '0.13em' }}>
@@ -780,8 +780,8 @@ export default function Product({ product, related, inWishlist = false, signedIn
 
       {/* ── RELATED PRODUCTS ── */}
       <section style={{ borderTop: '1px solid rgba(43,35,32,0.09)' }}>
-        <div className="max-w-[1440px] mx-auto py-20 px-10">
-          <div className="flex justify-between items-baseline mb-10">
+        <div className="max-w-[1440px] mx-auto section-space page-gutter">
+          <div className="flex justify-between items-baseline flex-wrap gap-4 mb-8">
             <h2 className="m-0" style={{ fontFamily: DISPLAY, fontSize: 'clamp(1.75rem, 2.6vw, 2.5rem)', fontWeight: 400, letterSpacing: '-0.022em', color: C.charcoal }}>
               You May Also Like.
             </h2>
@@ -889,7 +889,7 @@ function ReviewsSection({ productId, signedIn, data }: { productId: string; sign
 
   return (
     <section style={{ borderTop: '1px solid rgba(43,35,32,0.09)' }}>
-      <div className="max-w-[1440px] mx-auto py-20 px-10">
+      <div className="max-w-[1440px] mx-auto section-space page-gutter">
         <div className="rg-split grid grid-cols-[minmax(0,1fr)_minmax(0,380px)] gap-16">
           {/* Left: summary + list */}
           <div>

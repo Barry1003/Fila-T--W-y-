@@ -15,36 +15,34 @@ function useScrollReveal() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const observe = () => {
-      const els = document.querySelectorAll<HTMLElement>('.reveal, .reveal-left, .reveal-right');
-      if (!els.length) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
-      );
-
-      els.forEach((el) => {
-        if (!el.classList.contains('visible')) observer.observe(el);
+    const selector = '.reveal, .reveal-left, .reveal-right';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
       });
+    }, { threshold: 0.01 });
 
-      return observer;
+    const observe = () => {
+      document.querySelectorAll<HTMLElement>(selector).forEach(el => {
+        if (reducedMotion) el.classList.add('visible');
+        else if (!el.classList.contains('visible')) observer.observe(el);
+      });
     };
 
-    // Small delay so the DOM has settled after route change
-    const id = setTimeout(() => {
-      const obs = observe();
-      return () => obs?.disconnect();
-    }, 60);
+    observe();
+    // Streamed route content can arrive after the pathname changes. Observe it
+    // too, or sections can stay invisible and look like unexplained blank gaps.
+    const mutations = new MutationObserver(observe);
+    mutations.observe(document.querySelector('main') ?? document.body, { childList: true, subtree: true });
 
-    return () => clearTimeout(id);
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [pathname]);
 }
 

@@ -300,7 +300,7 @@ function ShopContent({ products, collections, colors }: ShopProps) {
       <PromoCarousel promos={buildPromos(products)} />
 
       {/* ── Page header ── */}
-      <div className="pt-12 px-10 pb-10 max-w-[1440px] mx-auto" style={{ borderBottom: '1px solid rgba(43,35,32,0.08)' }}>
+      <div className="shop-heading pt-12 page-gutter pb-10 max-w-[1440px] mx-auto" style={{ borderBottom: '1px solid rgba(43,35,32,0.08)' }}>
         <div className="mb-3.5" style={{ ...label, color: 'rgba(43,35,32,0.4)', fontSize: '0.58rem', letterSpacing: '0.14em' }}>
           <a href="/" className="no-underline" style={{ color: 'inherit' }}>Home</a>
           <span className="mx-2" style={{ opacity: 0.5 }}>/</span>
@@ -362,7 +362,7 @@ function ShopContent({ products, collections, colors }: ShopProps) {
       </div>
 
       {/* ── Layout: sidebar + grid ── */}
-      <div className="max-w-[1440px] mx-auto pt-10 px-10 pb-24 flex gap-14 items-start">
+      <div className="shop-layout max-w-[1440px] mx-auto pt-10 page-gutter pb-24 flex gap-14 items-start">
 
         {/* Desktop sidebar */}
         <aside className="shop-sidebar w-[220px] shrink-0 sticky top-[86px]">
