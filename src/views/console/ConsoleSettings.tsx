@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { C, UI, DISPLAY, label } from "../../tokens";
 import { updatePageContent } from "@/server/content-actions";
 import { uploadProductImage } from "@/server/product-image-actions";
-import type { HomeContent, HeroSlide, AboutContent, ShippingContent } from "@/server/content-schema";
+import type { HomeContent, HeroSlide, AboutContent, ShippingContent, CatalogueSettings } from "@/server/content-schema";
 import type { StripePayoutSummary } from "@/server/stripe-payouts";
 
 // ── Shared primitives ────────────────────────────────────────────────────────
@@ -1517,12 +1517,76 @@ function TabNotifications() {
   );
 }
 
+// ── Catalogue tab ─────────────────────────────────────────────────────────────
+
+function TabCatalogue({ initial }: { initial: CatalogueSettings }) {
+  const [newDays, setNewDays] = useState(String(initial.newDaysThreshold));
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState('');
+
+  async function save() {
+    setSaving(true);
+    setError('');
+    setSaved(false);
+    const result = await updatePageContent('catalogue', {
+      newDaysThreshold: Number(newDays) || 30,
+    });
+    setSaving(false);
+    if (!result.ok) {
+      setError(result.unreachable ? 'Could not reach the database — try again.' : 'Invalid value.');
+    } else {
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
+    }
+  }
+
+  return (
+    <div className="max-w-[520px]">
+      <h1 className="mt-0 mb-1" style={{ fontFamily: UI, fontSize: '1rem', fontWeight: 600, color: C.charcoal }}>Catalogue</h1>
+      <p className="mb-6" style={{ fontSize: '0.72rem', color: 'rgba(43,35,32,0.5)', lineHeight: 1.5 }}>
+        Controls how products are displayed across the storefront.
+      </p>
+
+      <div style={{ ...CARD, marginBottom: '1.25rem' }}>
+        <label className="block mb-1.5" style={{ fontSize: '0.7rem', fontWeight: 500, color: 'rgba(43,35,32,0.55)', letterSpacing: '0.07em', textTransform: 'uppercase', fontFamily: UI }}>
+          "New" badge duration (days)
+        </label>
+        <input
+          type="number"
+          min="1"
+          max="365"
+          value={newDays}
+          onChange={e => setNewDays(e.target.value)}
+          className="block box-border rounded-[6px] px-3 py-2 w-[120px]"
+          style={{ fontFamily: UI, fontSize: '0.82rem', color: C.charcoal, backgroundColor: '#fff', border: '1px solid rgba(43,35,32,0.14)', outline: 'none' }}
+        />
+        <p className="mt-2" style={{ fontSize: '0.63rem', color: 'rgba(43,35,32,0.38)', lineHeight: 1.5 }}>
+          Products published within this many days automatically get the NEW badge. After that, the badge is removed unless manually set. Default: 30 days.
+        </p>
+      </div>
+
+      {error && <p className="mb-3" style={{ fontSize: '0.72rem', color: C.maroon }}>{error}</p>}
+
+      <button
+        onClick={save}
+        disabled={saving}
+        className="cursor-pointer rounded-md px-5 py-[0.55rem] border-none"
+        style={{ fontFamily: UI, fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.04em', backgroundColor: C.charcoal, color: C.cream, opacity: saving ? 0.6 : 1 }}
+      >
+        {saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save'}
+      </button>
+    </div>
+  );
+}
+
 // ── Sub-nav tabs ──────────────────────────────────────────────────────────────
 
 const TABS = [
   "Store Profile",
   "Homepage Content",
   "About Page",
+  "Catalogue",
   "Shipping & Delivery",
   "Payments & Payout",
   "Policies",
@@ -1533,7 +1597,7 @@ type Tab = (typeof TABS)[number];
 
 // ── Page root ─────────────────────────────────────────────────────────────────
 
-export default function ConsoleSettings({ homeContent, aboutContent, shippingContent, payouts }: { homeContent: HomeContent; aboutContent: AboutContent; shippingContent: ShippingContent; payouts: StripePayoutSummary }) {
+export default function ConsoleSettings({ homeContent, aboutContent, shippingContent, catalogueSettings, payouts }: { homeContent: HomeContent; aboutContent: AboutContent; shippingContent: ShippingContent; catalogueSettings: CatalogueSettings; payouts: StripePayoutSummary }) {
   const [activeTab, setActiveTab] = useState<Tab>("Store Profile");
 
   return (
@@ -1601,6 +1665,7 @@ export default function ConsoleSettings({ homeContent, aboutContent, shippingCon
         {activeTab === "Store Profile" && <TabStoreProfile />}
         {activeTab === "Homepage Content" && <TabHomepageContent initial={homeContent} />}
         {activeTab === "About Page" && <TabAboutContent initial={aboutContent} />}
+        {activeTab === "Catalogue" && <TabCatalogue initial={catalogueSettings} />}
         {activeTab === "Shipping & Delivery" && <TabShipping initial={shippingContent} />}
         {activeTab === "Payments & Payout" && <TabPayments payouts={payouts} />}
         {activeTab === "Policies" && <TabPolicies />}

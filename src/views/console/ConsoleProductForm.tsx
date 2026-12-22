@@ -262,6 +262,8 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
   const [productionDays, setProductionDays] = useState(product?.productionDays ?? "");
   const [tag, setTag] = useState<string>(product?.tag ?? "");
   const [publishStatus, setPublishStatus] = useState<"PUBLISHED" | "DRAFT">(product?.status ?? "DRAFT");
+  const [featured, setFeatured] = useState(product?.featured ?? false);
+  const [displayOrder, setDisplayOrder] = useState(String(product?.displayOrder ?? 0));
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [metaTitle, setMetaTitle] = useState(product?.metaTitle ?? "");
   const [metaDesc, setMetaDesc] = useState(product?.metaDescription ?? "");
@@ -408,6 +410,8 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
       productionDays,
       tag: tag === "" ? null : tag,
       status,
+      featured,
+      displayOrder: Number(displayOrder) || 0,
       metaTitle,
       metaDescription: metaDesc,
       images: images.map(i => ({ url: i.url, color: i.color, focalX: i.focalX, focalY: i.focalY })),
@@ -921,7 +925,37 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
               ))}
             </div>
             <p className="mt-2.5" style={{ fontSize: "0.63rem", color: "rgba(43,35,32,0.38)", lineHeight: 1.5 }}>
-              The badge shown on the product card. A product carries one at a time.
+              Override the badge on the product card. Leave on "No tag" to let the system auto-assign NEW based on publish date.
+            </p>
+          </FormCard>
+
+          {/* Display */}
+          <FormCard title="Display">
+            <label
+              className="flex items-center gap-2.5 cursor-pointer select-none mb-4"
+              style={{ fontSize: "0.78rem", color: C.charcoal }}
+            >
+              <input
+                type="checkbox"
+                checked={featured}
+                onChange={e => setFeatured(e.target.checked)}
+                className="w-3.5 h-3.5 cursor-pointer"
+                style={{ accentColor: C.maroon }}
+              />
+              Featured product
+            </label>
+            <FieldLabel>Display order</FieldLabel>
+            <input
+              type="number"
+              min="0"
+              max="9999"
+              value={displayOrder}
+              onChange={e => setDisplayOrder(e.target.value)}
+              className={`${INPUT_CLS} w-full`}
+              style={inputBase}
+            />
+            <p className="mt-2.5" style={{ fontSize: "0.63rem", color: "rgba(43,35,32,0.38)", lineHeight: 1.5 }}>
+              Featured products appear first in the "New In" section on the landing page. Higher display order sorts first across the shop.
             </p>
           </FormCard>
 

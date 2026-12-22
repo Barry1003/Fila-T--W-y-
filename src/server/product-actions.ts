@@ -67,6 +67,19 @@ export async function saveProduct(raw: unknown): Promise<SaveProductResult> {
     const saved = await withDbRetry('save product', async () => {
       const slug = await uniqueSlug(input.title, input.id);
 
+      let publishedAt: Date | undefined;
+      if (input.status === 'PUBLISHED') {
+        if (input.id) {
+          const existing = await prisma.product.findUnique({
+            where: { id: input.id },
+            select: { publishedAt: true },
+          });
+          if (!existing?.publishedAt) publishedAt = new Date();
+        } else {
+          publishedAt = new Date();
+        }
+      }
+
       const fields = {
         title: input.title,
         slug,
@@ -76,11 +89,12 @@ export async function saveProduct(raw: unknown): Promise<SaveProductResult> {
         productionDays: input.productionDays || null,
         tag: input.tag,
         status: input.status,
+        featured: input.featured,
+        displayOrder: input.displayOrder,
         metaTitle: input.metaTitle || null,
         metaDescription: input.metaDescription || null,
-        // Derived, not asked for: a product with no stock anywhere is not one a
-        // shopper can buy, whatever the form says.
         inStock: input.variants.some(variant => variant.stock > 0),
+        ...(publishedAt ? { publishedAt } : {}),
       };
 
       const images = input.images.map((image, position) => ({
@@ -189,9 +203,15 @@ export async function setProductsStatus(ids: string[], status: 'PUBLISHED' | 'DR
         return { ok: false, message: 'Add a product image to each selected product before publishing.' };
       }
     }
-    await withDbRetry('bulk set status', () =>
-      prisma.product.updateMany({ where: { id: { in: ids } }, data: { status } })
-    );
+    await withDbRetry('bulk set status', async () => {
+      await prisma.product.updateMany({ where: { id: { in: ids } }, data: { status } });
+      if (status === 'PUBLISHED') {
+        await prisma.product.updateMany({
+          where: { id: { in: ids }, publishedAt: null },
+          data: { publishedAt: new Date() },
+        });
+      }
+    });
     revalidateTag(CATALOGUE_TAG);
     revalidatePath('/console/products');
     return { ok: true };

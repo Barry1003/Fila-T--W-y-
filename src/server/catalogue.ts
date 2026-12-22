@@ -2,6 +2,7 @@ import 'server-only';
 import { unstable_cache } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { withDbRetry } from './db';
+import { getPageContent } from './content';
 
 /**
  * Reading the catalogue.
@@ -20,6 +21,7 @@ export type CatalogueProduct = {
   collectionSlug: string | null;
   collectionName: string | null;
   tag: 'NEW' | 'SOLD OUT' | 'MADE TO ORDER' | 'TRENDING' | null;
+  featured: boolean;
   priceCad: number;
   metaTitle: string | null;
   metaDescription: string | null;
@@ -67,6 +69,9 @@ const productSelect = {
   priceCad: true,
   metaTitle: true,
   metaDescription: true,
+  publishedAt: true,
+  featured: true,
+  displayOrder: true,
   status: true,
   images: { select: { url: true, color: true, focalX: true, focalY: true }, orderBy: { position: 'asc' } },
   variants: { select: { size: true, color: true, stock: true }, orderBy: { id: 'asc' } },
@@ -87,6 +92,9 @@ type ProductRow = {
   metaTitle: string | null;
   metaDescription: string | null;
   status: 'DRAFT' | 'PUBLISHED';
+  publishedAt: Date | null;
+  featured: boolean;
+  displayOrder: number;
   images: { url: string; color: string | null; focalX: number; focalY: number }[];
   variants: { size: string; color: string; stock: number }[];
   category: { name: string; parent: { slug: string; name: string } | null };
@@ -103,7 +111,7 @@ function toCatalogueProduct(row: ProductRow, computedTag?: CatalogueProduct['tag
     collectionSlug: row.category.parent?.slug ?? null,
     collectionName: row.category.parent?.name ?? null,
     tag: computedTag !== undefined ? computedTag : (row.tag ? TAG_LABELS[row.tag as keyof typeof TAG_LABELS] : null),
-    // Prisma returns Decimal; the views want a plain number.
+    featured: row.featured,
     priceCad: Number(row.priceCad),
     metaTitle: row.metaTitle,
     metaDescription: row.metaDescription,
@@ -133,11 +141,14 @@ const CACHE = { tags: [CATALOGUE_TAG], revalidate: 60 };
 /** Published products only — drafts are the owner's business, not a shopper's. */
 export const listProducts = unstable_cache(
   async (): Promise<CatalogueProduct[]> => {
+    const settings = await getPageContent('catalogue');
+    const newCutoff = new Date(Date.now() - settings.newDaysThreshold * 86_400_000);
+
     const rows = (await withDbRetry('list products', () =>
       prisma.product.findMany({
         where: { status: 'PUBLISHED' },
         select: productSelect,
-        orderBy: { createdAt: 'desc' },
+        orderBy: [{ displayOrder: 'desc' }, { createdAt: 'desc' }],
       })
     )) as unknown as ProductRow[];
 
@@ -153,18 +164,16 @@ export const listProducts = unstable_cache(
       }
     }
 
-    let newCount = 0;
     return rows.map((row) => {
       let dynamicTag: CatalogueProduct['tag'] = row.tag ? TAG_LABELS[row.tag as keyof typeof TAG_LABELS] : null;
-      
+
       if (!row.inStock) {
         dynamicTag = 'SOLD OUT';
       } else if (!row.tag || row.tag === 'NEW') {
         if (row.id === trendingId && maxOrders > 0) {
           dynamicTag = 'TRENDING';
-        } else if (newCount < 4) {
+        } else if (row.publishedAt && row.publishedAt > newCutoff) {
           dynamicTag = 'NEW';
-          newCount++;
         } else {
           dynamicTag = null;
         }
@@ -249,6 +258,8 @@ export type ProductForEdit = {
   productionDays: string;
   tag: 'NEW' | 'MADE_TO_ORDER' | 'SOLD_OUT' | null;
   status: 'DRAFT' | 'PUBLISHED';
+  featured: boolean;
+  displayOrder: number;
   metaTitle: string;
   metaDescription: string;
   /** Each image and the colour it is tied to; "" means shown for all colours. */
@@ -270,6 +281,7 @@ export async function getProductForEdit(id: string): Promise<ProductForEdit | nu
       select: {
         id: true, title: true, description: true, categoryId: true,
         priceCad: true, productionDays: true, tag: true, status: true,
+        featured: true, displayOrder: true,
         metaTitle: true, metaDescription: true,
         images: { select: { url: true, color: true, focalX: true, focalY: true }, orderBy: { position: 'asc' } },
         variants: { select: { size: true, color: true, stock: true }, orderBy: { size: 'asc' } },
@@ -288,6 +300,8 @@ export async function getProductForEdit(id: string): Promise<ProductForEdit | nu
     productionDays: row.productionDays ?? '',
     tag: row.tag,
     status: row.status,
+    featured: row.featured,
+    displayOrder: row.displayOrder,
     metaTitle: row.metaTitle ?? '',
     metaDescription: row.metaDescription ?? '',
     images: row.images.map(image => ({ url: image.url, color: image.color ?? '', focalX: image.focalX, focalY: image.focalY })),

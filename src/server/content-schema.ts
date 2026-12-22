@@ -201,11 +201,22 @@ export const ABOUT_DEFAULTS: AboutContent = {
   },
 };
 
+export const catalogueSettingsSchema = z.object({
+  newDaysThreshold: z.number().int().min(1).max(365),
+});
+
+export type CatalogueSettings = z.infer<typeof catalogueSettingsSchema>;
+
+export const CATALOGUE_SETTINGS_DEFAULTS: CatalogueSettings = {
+  newDaysThreshold: 30,
+};
+
 /** Every page the console can edit, with its schema and fallback. */
 export const PAGE_SCHEMAS = {
   home: { schema: homeContentSchema, defaults: HOME_DEFAULTS },
   about: { schema: aboutContentSchema, defaults: ABOUT_DEFAULTS },
   shipping: { schema: shippingContentSchema, defaults: SHIPPING_DEFAULTS },
+  catalogue: { schema: catalogueSettingsSchema, defaults: CATALOGUE_SETTINGS_DEFAULTS },
 } as const;
 
 export type PageSlug = keyof typeof PAGE_SCHEMAS;

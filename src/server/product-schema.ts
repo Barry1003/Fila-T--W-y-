@@ -46,6 +46,8 @@ export const productSchema = z.object({
 
   tag: z.enum(PRODUCT_TAGS).nullable(),
   status: z.enum(PRODUCT_STATUSES),
+  featured: z.boolean().default(false),
+  displayOrder: z.number().int().min(0).max(9999).default(0),
 
   metaTitle: z.string().trim().max(200).optional().or(z.literal('')),
   metaDescription: z.string().trim().max(400).optional().or(z.literal('')),

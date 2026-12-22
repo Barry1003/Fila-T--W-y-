@@ -205,6 +205,11 @@ model Product {
   metaTitle       String?
   metaDescription String?
 
+  /// Set when the product first moves to PUBLISHED; null while still a draft.
+  publishedAt  DateTime?
+  featured     Boolean   @default(false)
+  displayOrder Int       @default(0)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -219,6 +224,8 @@ model Product {
   @@index([categoryId])
   @@index([inStock])
   @@index([createdAt])
+  @@index([featured])
+  @@index([displayOrder])
 }
 
 model ProductImage {

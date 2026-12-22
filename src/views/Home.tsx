@@ -285,7 +285,10 @@ export type HomeProps = {
 
 export default function Home({ content, products, collections }: HomeProps) {
   const { add } = useCart();
-  const newIn = products.slice(0, 8);
+  const featuredProducts = products.filter(p => p.featured);
+  const newIn = featuredProducts.length > 0
+    ? featuredProducts.slice(0, 8)
+    : products.slice(0, 8);
 
   // One tile per category that actually has stock, borrowing the first
   // product's photo. Derived from the products already loaded rather than

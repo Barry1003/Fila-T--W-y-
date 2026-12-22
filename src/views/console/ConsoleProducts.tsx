@@ -402,8 +402,9 @@ export default function ConsoleProducts({ products, categories }: { products: Co
                               }}
                             />
                             <div>
-                              <div className="font-semibold leading-snug" style={{ fontSize: "0.8rem", color: C.charcoal }}>
+                              <div className="font-semibold leading-snug flex items-center gap-1.5" style={{ fontSize: "0.8rem", color: C.charcoal }}>
                                 {p.title}
+                                {p.featured && <span title="Featured" style={{ color: C.gold, fontSize: '0.7rem', lineHeight: 1 }}>★</span>}
                               </div>
                               <div className="mt-[2px]" style={{ fontSize: "0.68rem", color: "rgba(43,35,32,0.4)" }}>
                                 #{p.id.toUpperCase()}
