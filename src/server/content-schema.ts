@@ -100,7 +100,7 @@ export const HOME_DEFAULTS: HomeContent = {
   story: {
     heading: 'Yoruba craft, made for the world.',
     body:
-      'AdeClassics was born from a simple conviction: the artistry woven into every Yoruba filà, gele, and kaftan deserves a stage as global as the culture it carries. We are an international e-commerce store bringing premium Yoruba traditional wear — handcrafted in Nigeria — to customers in Canada, the UK, the US, and beyond.\n\n' +
+      'AdeClassics was born from a simple conviction: the artistry woven into every Yoruba filà, gele, and kaftan deserves a stage as global as the culture it carries. We are an international e-commerce store bringing premium handcrafted Yoruba traditional wear from our home in Canada to customers across the country, the UK, the US, and beyond.\n\n' +
       'Every piece is handpicked by our team. When you buy here, you are participating in the preservation of a living tradition.',
     imageUrl: '/story-olumo.jpg',
   },
@@ -176,8 +176,8 @@ export const ABOUT_DEFAULTS: AboutContent = {
     eyebrow: 'Where We Began',
     heading: 'Born from a love of tradition and a gap in the market',
     body:
-      'AdeClassics was founded by Adunola Okonkwo after years of searching for authentic Yoruba headwear outside Nigeria and finding nothing that met the standard her family had held for generations. Its cap line, Filà tó Wüyí — literally "the cap that suits you" in Yoruba — remains the house\'s signature.\n\n' +
-      'What she found instead were imitations — machine-made caps in synthetic fabrics, sold without the knowledge of what they were meant to represent. So she went back to the source: the workshops of Iseyin, the weavers of Ondo, the embroiders of Lagos Island, and the master cap-makers of Ibadan.\n\n' +
+      'AdeClassics was founded by Adunola Okonkwo after years of searching for authentic Yoruba headwear in Canada and finding nothing that met the standard her family had held for generations. Its cap line, Filà tó Wüyí — literally "the cap that suits you" in Yoruba — remains the house\'s signature.\n\n' +
+      'What she found instead were imitations — machine-made caps in synthetic fabrics, sold without the knowledge of what they were meant to represent. So she went back to the source: the master weavers, embroiderers and cap-makers who keep the Yoruba tradition alive.\n\n' +
       'The first collection was twelve pieces, handpicked, and sold through word of mouth. A decade later, AdeClassics ships to over forty countries and remains guided by the same principle: every piece must be something you would keep.',
     imageUrl: 'https://images.unsplash.com/photo-1647379380116-4af77a8632b0?w=900&h=1100&fit=crop&auto=format',
   },
@@ -186,17 +186,17 @@ export const ABOUT_DEFAULTS: AboutContent = {
     heading: 'Craft takes time. We do not rush it.',
     body:
       'Every AdeClassics piece passes through multiple hands before it reaches you. The Aso-Oke is woven on narrow-strip looms by artisans who have spent decades mastering the geometry of the patterns. The Gele fabric is starched by hand, tested for stiffness, and cut to precise lengths.\n\n' +
-      'Caps are shaped on wooden blocks — the same type of block Nigerian cap-makers have used for at least two hundred years. Embroidery is applied with needle and thread, never machine-stitched. Each completed piece is inspected by eye; we have no sensor more precise than a craftsperson who cares.\n\n' +
+      'Caps are shaped on wooden blocks — the same type of block Yoruba cap-makers have used for at least two hundred years. Embroidery is applied with needle and thread, never machine-stitched. Each completed piece is inspected by eye; we have no sensor more precise than a craftsperson who cares.\n\n' +
       'We visit every workshop we source from. We know the names of the people who make your orders.',
     imageUrl: 'https://images.unsplash.com/photo-1542727284-f84ef8478587?w=900&h=1100&fit=crop&auto=format',
   },
   values: [
     { title: 'Authentic Craft', body: 'Every piece is sourced from master craftspeople in West Africa, woven and shaped using techniques passed down through generations.' },
     { title: 'Made to Last', body: 'We source only the finest Aso-Oke, George lace, and Adire. An AdeClassics piece is meant to outlast the occasion — and be worn again.' },
-    { title: 'Worn Worldwide', body: 'From Lagos to Toronto to London, we ship to over forty countries — because heritage should not stop at a border.' },
+    { title: 'Worn Worldwide', body: 'From Toronto to Vancouver to London, we ship to over forty countries — because heritage should not stop at a border.' },
   ],
   quote: {
-    text: 'I wanted to build a business where a grandmother in Ibadan and her grandchild in Toronto could both feel seen — where the craft is never watered down for the export market.',
+    text: 'I wanted to build a business where a grandmother in Toronto and her grandchild in Vancouver could both feel seen — where the craft is never watered down for the export market.',
     attribution: 'Adunola Okonkwo, Founder',
   },
 };

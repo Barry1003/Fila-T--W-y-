@@ -55,7 +55,7 @@ export const COLLECTIONS: Collection[] = [
     slug: 'fila-to-wuyi',
     name: 'Filà tó Wüyí',
     tagline: 'The cap line',
-    blurb: 'Hand-blocked Yoruba caps in Aso-oke, velvet and brocade — shaped on wooden blocks the way Nigerian cap-makers have done for two centuries.',
+    blurb: 'Hand-blocked Yoruba caps in Aso-oke, velvet and brocade — shaped on wooden blocks the way Yoruba cap-makers have done for two centuries.',
     categories: ['Fila Gobi', 'Abetiaja', 'Shisha', 'Fila Senator'],
   },
   {

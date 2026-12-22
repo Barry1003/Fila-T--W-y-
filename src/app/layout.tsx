@@ -5,7 +5,7 @@ import { CartProvider } from '@/lib/cart';
 
 export const metadata: Metadata = {
   title: { default: 'AdeClassics — Yoruba Headwear & Clothing', template: '%s | AdeClassics' },
-  description: 'Handcrafted Nigerian caps, headwear and tailoring, made to order.',
+  description: 'Handcrafted Yoruba caps, headwear and tailoring from AdeClassics in Canada, made to order.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
