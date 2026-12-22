@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   }
 
   const title = product.metaTitle?.trim() || `${product.title} — AdeClassics`;
-  const description = product.metaDescription?.trim() || `${product.title}${product.colors.length ? ` in ${product.colors.join(', ')}` : ''}. Handcrafted in Nigeria — CAD $${product.priceCad.toLocaleString()}.`;
+  const description = product.metaDescription?.trim() || `${product.title}${product.colors.length ? ` in ${product.colors.join(', ')}` : ''}. Handcrafted, from AdeClassics in Canada — CAD $${product.priceCad.toLocaleString()}.`;
   const path = `/product/${product.slug}`;
 
   // A static, pre-baked file on Appwrite's CDN — no render on the scraper's

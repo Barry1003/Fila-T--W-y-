@@ -27,7 +27,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
   const jpeg = await renderOgCardJpeg({
     title: product?.title ?? 'AdeClassics',
     priceCad: product?.priceCad ?? null,
-    category: product?.category ?? 'Handcrafted in Nigeria',
+    category: product?.category ?? 'Handcrafted Yoruba headwear',
     imageUrl: product?.imageUrl,
   });
 

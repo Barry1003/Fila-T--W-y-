@@ -1856,11 +1856,13 @@ body {
   padding: 0 0.85rem;
   border: 1px solid rgba(43, 35, 32, 0.14);
   border-radius: 100px;
+  background: transparent;
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.78rem;
   color: rgba(43, 35, 32, 0.68);
   text-decoration-line: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
@@ -1868,6 +1870,12 @@ body {
   background: rgba(212, 169, 78, 0.16);
   border-color: #D4A94E;
   color: #2B2320;
+}
+
+.collection-chip-active {
+  background: #D4A94E;
+  border-color: #D4A94E;
+  color: #FAF6F0;
 }
 
 .collection-body {

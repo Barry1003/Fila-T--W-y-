@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Link } from '@/lib/router';
 import { C, DISPLAY, UI, label } from '../tokens';
 import { useCart } from '@/lib/cart';
@@ -75,11 +76,14 @@ export default function CollectionPage({ collection, products }: {
   collection: CatalogueCollection;
   products: CatalogueProduct[];
 }) {
+  const [active, setActive] = useState<string | null>(null);
+
   const grouped = collection.categories.map(name => ({
     name,
     products: products.filter(p => p.category === name),
   }));
 
+  const visible = active ? grouped.filter(g => g.name === active) : grouped;
   const total = grouped.reduce((n, g) => n + g.products.length, 0);
 
   return (
@@ -103,18 +107,28 @@ export default function CollectionPage({ collection, products }: {
         </div>
       </header>
 
-      {/* ── Category jump links ── */}
+      {/* ── Category filter tabs ── */}
       <nav className="collection-jump" aria-label="Categories in this collection">
+        <button
+          className={`collection-chip${active === null ? ' collection-chip-active' : ''}`}
+          onClick={() => setActive(null)}
+        >
+          All
+        </button>
         {collection.categories.map(name => (
-          <a key={name} href={`#${name.replace(/\s+/g, '-').toLowerCase()}`} className="collection-chip">
+          <button
+            key={name}
+            className={`collection-chip${active === name ? ' collection-chip-active' : ''}`}
+            onClick={() => setActive(name)}
+          >
             {name}
-          </a>
+          </button>
         ))}
       </nav>
 
-      {/* ── One block per category ── */}
+      {/* ── Filtered category blocks ── */}
       <div className="collection-body">
-        {grouped.map(({ name, products }) => (
+        {visible.map(({ name, products }) => (
           <section key={name} id={name.replace(/\s+/g, '-').toLowerCase()} className="mb-14 scroll-mt-[90px]">
             <div className="flex items-baseline justify-between gap-4 mb-5 pb-3" style={{ borderBottom: '1px solid rgba(43,35,32,0.1)' }}>
               <h2 className="m-0" style={{ fontFamily: DISPLAY, fontSize: '1.4rem', fontWeight: 400, color: C.charcoal, letterSpacing: '-0.015em' }}>
@@ -131,7 +145,7 @@ export default function CollectionPage({ collection, products }: {
               </div>
             ) : (
               <p className="m-0 py-6" style={{ fontFamily: UI, fontSize: '0.85rem', color: 'rgba(43,35,32,0.45)' }}>
-                Nothing in {name} yet — new pieces are added as they come off the block.
+                Nothing in {name} yet, new pieces are added as they come off the block.
               </p>
             )}
           </section>

@@ -692,7 +692,7 @@ export default function Product({ product, related, inWishlist = false, signedIn
                 ) : (
                   <>
                     <p className="mb-5">
-                      The {product.title} is a handcrafted piece made with premium materials sourced and finished in Nigeria. Each one is individually sewn and inspected before shipping — reflecting the standard of quality AdeClassics has maintained since its founding.
+                      The {product.title} is a handcrafted piece made with carefully sourced premium materials. Each one is individually sewn and inspected before shipping — reflecting the standard of quality AdeClassics has maintained since its founding.
                     </p>
                     <p className="mb-5">
                       This {product.category.toLowerCase()} is constructed using traditional techniques passed down through generations of Yoruba craftspeople. The rich tones and textures are a direct result of careful material selection and hand-finishing — no shortcuts, no compromises.

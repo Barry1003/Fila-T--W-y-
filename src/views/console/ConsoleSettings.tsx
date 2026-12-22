@@ -303,8 +303,8 @@ function TabStoreProfile() {
     "AdeClassics is a premium African fashion house specialising in handcrafted Aso-Oke, Adire, and embroidered headwear — rooted in Yoruba craftsmanship and dressed for the global stage."
   );
   const [email, setEmail] = useState("hello@adeclassics.com");
-  const [phone, setPhone] = useState("+234 801 234 5678");
-  const [address, setAddress] = useState("12 Bode Thomas Street, Surulere, Lagos, Nigeria");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("Canada");
 
   return (
     <div className="flex flex-col gap-5">
@@ -1334,7 +1334,7 @@ const POLICY_DEFAULTS: Record<string, string> = {
   "Returns Policy":
     "We accept returns within 14 days of delivery. Items must be unworn, unwashed, and in original packaging. Custom-made garments are non-returnable unless faulty. To initiate a return, contact hello@adeclassics.com with your order number.",
   "Shipping Policy":
-    "All orders are dispatched from Lagos, Nigeria within 2 business days. International orders are shipped via DHL or FedEx. Estimated delivery times vary by region — see our Shipping & Delivery table for details. We are not responsible for customs duties or import taxes.",
+    "All orders are dispatched from Canada within 2 business days. International orders are shipped via DHL or FedEx. Estimated delivery times vary by region — see our Shipping & Delivery table for details. We are not responsible for customs duties or import taxes.",
   "Terms of Service":
     "By placing an order with AdeClassics you agree to these terms. All prices are displayed in Canadian dollars (CAD). Payment is processed securely via Stripe. We reserve the right to cancel any order at our discretion with a full refund.",
   "Privacy Policy":

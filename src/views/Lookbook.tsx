@@ -80,7 +80,7 @@ const ARTICLES: Article[] = [
     body: [
       "The narrow-strip loom is a simple machine. Two heddles, a shuttle, and centuries of accumulated knowledge. What comes off it — after hours of rhythmic, precise work — is anything but simple.",
       "Aso-Oke is woven in strips typically four inches wide, then sewn together into the finished cloth. The seams are precise enough to be nearly invisible when the fabric is worn properly. Getting the seams exactly right is a skill passed from master to apprentice over years of practice.",
-      "Our Aso-Oke is sourced from weavers in Iseyin, Oyo State — one of the historic centres of Yoruba weaving. We visit the workshops twice a year to select fabric in person. The colourway and density of the weave determine which garment each piece will become.",
+      "Our Aso-Oke is sourced from specialist weavers who carry on the Yoruba narrow-strip tradition. We visit the workshops twice a year to select fabric in person. The colourway and density of the weave determine which garment each piece will become.",
     ],
     pullQuote: "The loom does not lie. Every thread is exactly where the weaver placed it.",
   },

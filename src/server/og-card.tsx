@@ -29,7 +29,7 @@ export type OgCardData = {
 function card(data: OgCardData, withPhoto: boolean) {
   const title = data.title || 'AdeClassics';
   const price = data.priceCad != null ? `CAD $${data.priceCad.toLocaleString()}` : 'Timeless Elegance';
-  const category = data.category || 'Handcrafted in Nigeria';
+  const category = data.category || 'Handcrafted Yoruba headwear';
   const image = data.imageUrl && /^https?:\/\//.test(data.imageUrl) ? data.imageUrl : undefined;
   // Scale the title down as it lengthens so it never overruns the canvas.
   const titleSize = title.length > 44 ? 34 : title.length > 30 ? 42 : title.length > 20 ? 50 : 56;

@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Handcrafted Yoruba Headwear',
-  description: 'Explore handcrafted filà caps and gele from AdeClassics, made with care in Nigeria.',
+  description: 'Explore handcrafted filà caps and gele from AdeClassics, a Canadian home for Yoruba headwear.',
 };
 
 /**
