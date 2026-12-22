@@ -58,7 +58,7 @@ function CategoryCarousel({ tiles }: { tiles: Tile[] }) {
         </div>
 
         <div
-          style={{ position: 'relative', height: 'clamp(320px, 46vw, 480px)', perspective: 1200 }}
+          style={{ position: 'relative', height: 'clamp(260px, 46vw, 480px)', perspective: 1200 }}
           onTouchStart={e => { touchStartX.current = e.touches[0].clientX; setPaused(true); }}
           onTouchEnd={e => {
             const dx = e.changedTouches[0].clientX - touchStartX.current;
@@ -73,7 +73,7 @@ function CategoryCarousel({ tiles }: { tiles: Tile[] }) {
             const visible = abs <= 3;
             if (!visible) return null;
 
-            const tx = d * 32;
+            const tx = d * 38;
             const sc = isCurrent ? 1 : Math.max(0.55, 1 - abs * 0.15);
             const z = 100 - abs * 20;
             const op = isCurrent ? 1 : Math.max(0.25, 1 - abs * 0.3);
@@ -88,7 +88,7 @@ function CategoryCarousel({ tiles }: { tiles: Tile[] }) {
                   position: 'absolute',
                   left: '50%',
                   top: '50%',
-                  width: 'clamp(240px, 38vw, 400px)',
+                  width: 'clamp(180px, 38vw, 400px)',
                   aspectRatio: '3 / 4',
                   borderRadius: 10,
                   overflow: 'hidden',
