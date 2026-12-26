@@ -8,58 +8,9 @@ import { useCart } from '@/lib/cart';
 import { swatchFor } from '../data/products';
 import type { CatalogueProduct, CatalogueCollection } from '@/server/catalogue';
 import PromoCarousel, { type Promo } from '../components/PromoCarousel';
+import type { ShopContent } from '@/server/content-schema';
 
 const fmt = (num: number, prefix: string) => `${prefix}${num.toLocaleString()}`;
-
-// ── Live promotions ───────────────────────────────────────────────────────────
-// Shaped like the Banner rows in prisma/schema.prisma. Each promo borrows its
-// image, title and price from the product it advertises, so a slide can never
-// show a price the product page contradicts.
-
-const PROMO_SOURCES: { slug: string; badge: string; text: string; subtext: string; ctaLabel: string }[] = [
-  {
-    slug: 'aso-oke-gele-ivory-gold-set', badge: '20% off',
-    text: 'Aso-oke, woven to be worn again',
-    subtext: 'Our hand-woven Gele sets are 20% off through the end of the month with code ASOKEVIP.',
-    ctaLabel: 'Shop Gele',
-  },
-  {
-    slug: 'gobi-fila-cap-burgundy-velvet', badge: '10% off first order',
-    text: 'Your first cap, on us — almost',
-    subtext: 'New here? Code WELCOME10 takes 10% off anything in the collection.',
-    ctaLabel: 'Shop Filà',
-  },
-  {
-    slug: 'embroidered-agbada-kaftan', badge: 'Free shipping',
-    text: 'Made to order, delivered free',
-    subtext: 'Orders over CAD $258 ship free worldwide with code FREESHIP25.',
-    ctaLabel: 'Shop Kaftans',
-  },
-  {
-    slug: 'damask-gele-teal-coral', badge: '15% off',
-    text: 'Damask Gele, in every colour',
-    subtext: 'Fifteen percent off the full Gele range with code GELE15 while stock lasts.',
-    ctaLabel: 'Shop the offer',
-  },
-];
-
-function buildPromos(products: CatalogueProduct[]): Promo[] {
-  return PROMO_SOURCES.flatMap(src => {
-    const product = products.find(p => p.slug === src.slug);
-    if (!product) return [];
-    return [{
-      id: `promo-${product.id}`,
-      badge: src.badge,
-      text: src.text,
-      subtext: src.subtext,
-      ctaLabel: src.ctaLabel,
-      ctaHref: `/product/${product.slug}`,
-      imageUrl: product.imageUrl,
-      productTitle: product.title,
-      productPriceCad: product.priceCad,
-    }];
-  });
-}
 
 // ── Filter sidebar ────────────────────────────────────────────────────────────
 
@@ -239,7 +190,7 @@ function ProductCard({ p, view }: { p: CatalogueProduct; view: 'grid' | 'list' }
 
 // ── Shop page ─────────────────────────────────────────────────────────────────
 
-function ShopContent({ products, collections, colors }: ShopProps) {
+function ShopInner({ products, collections, colors, shopContent }: ShopProps) {
   const [selectedCats, setSelectedCats]   = useState<string[]>([]);
   const [priceMax, setPriceMax]           = useState(350);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
@@ -297,7 +248,17 @@ function ShopContent({ products, collections, colors }: ShopProps) {
     <div className="min-h-screen" style={{ backgroundColor: C.cream }}>
 
       {/* ── Running promotions ── */}
-      <PromoCarousel promos={buildPromos(products)} />
+      <PromoCarousel promos={shopContent.promos.map(s => ({
+        id: s.id,
+        badge: s.badge || null,
+        text: s.text,
+        subtext: s.subtext || null,
+        ctaLabel: s.ctaLabel || null,
+        ctaHref: s.ctaHref || null,
+        imageUrl: s.imageUrl,
+        productTitle: s.productTitle || null,
+        productPriceCad: s.productPriceCad ?? null,
+      }))} />
 
       {/* ── Page header ── */}
       <div className="shop-heading pt-12 page-gutter pb-10 max-w-[1440px] mx-auto" style={{ borderBottom: '1px solid rgba(43,35,32,0.08)' }}>
@@ -434,12 +395,13 @@ export type ShopProps = {
   products: CatalogueProduct[];
   collections: CatalogueCollection[];
   colors: string[];
+  shopContent: ShopContent;
 };
 
 export default function Shop(props: ShopProps) {
   return (
     <Suspense fallback={<div className="min-h-screen" style={{ backgroundColor: C.cream }} />}>
-      <ShopContent {...props} />
+      <ShopInner {...props} />
     </Suspense>
   );
 }

@@ -11,6 +11,7 @@ export default async function Page() {
   const aboutContent = await getPageContent('about');
   const shippingContent = await getPageContent('shipping');
   const catalogueSettings = await getPageContent('catalogue');
+  const shopContent = await getPageContent('shop');
   const payouts = await getStripePayoutSummary();
-  return <ConsoleSettings homeContent={homeContent} aboutContent={aboutContent} shippingContent={shippingContent} catalogueSettings={catalogueSettings} payouts={payouts} />;
+  return <ConsoleSettings homeContent={homeContent} aboutContent={aboutContent} shippingContent={shippingContent} catalogueSettings={catalogueSettings} shopContent={shopContent} payouts={payouts} />;
 }

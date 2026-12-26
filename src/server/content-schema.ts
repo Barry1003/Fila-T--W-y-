@@ -211,12 +211,65 @@ export const CATALOGUE_SETTINGS_DEFAULTS: CatalogueSettings = {
   newDaysThreshold: 30,
 };
 
+/** One slide in the shop-page promo carousel. */
+export const shopPromoSlideSchema = z.object({
+  id: z.string().min(1).max(40),
+  badge: z.string().max(40),
+  text: z.string().max(200),
+  subtext: z.string().max(400),
+  ctaLabel: z.string().max(40),
+  ctaHref: z.string().max(200),
+  imageUrl: z
+    .string()
+    .min(1)
+    .max(500)
+    .refine(v => /^https?:\/\//.test(v) || v.startsWith('/'), {
+      message: 'Must be an absolute URL or a root-relative path (starting with /).',
+    }),
+  productTitle: z.string().max(120),
+  productPriceCad: z.number().min(0).max(999999).optional(),
+});
+
+export type ShopPromoSlide = z.infer<typeof shopPromoSlideSchema>;
+
+export const shopContentSchema = z.object({
+  promos: z.array(shopPromoSlideSchema).min(0).max(8),
+});
+
+export type ShopContent = z.infer<typeof shopContentSchema>;
+
+export const SHOP_DEFAULTS: ShopContent = {
+  promos: [
+    {
+      id: 'promo-welcome',
+      badge: '10% off first order',
+      text: 'Your first cap, on us — almost',
+      subtext: 'New here? Code WELCOME10 takes 10% off anything in the collection.',
+      ctaLabel: 'Shop now',
+      ctaHref: '/shop',
+      imageUrl: 'https://images.unsplash.com/photo-1763823133159-c6f8ec380e33?w=1800&h=1100&fit=crop&auto=format',
+      productTitle: '',
+    },
+    {
+      id: 'promo-freeship',
+      badge: 'Free shipping',
+      text: 'Made to order, delivered free',
+      subtext: 'Orders over CAD $258 ship free worldwide with code FREESHIP25.',
+      ctaLabel: 'Shop Kaftans',
+      ctaHref: '/collections/fila-to-wuyi',
+      imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1800&h=1100&fit=crop&auto=format',
+      productTitle: '',
+    },
+  ],
+};
+
 /** Every page the console can edit, with its schema and fallback. */
 export const PAGE_SCHEMAS = {
   home: { schema: homeContentSchema, defaults: HOME_DEFAULTS },
   about: { schema: aboutContentSchema, defaults: ABOUT_DEFAULTS },
   shipping: { schema: shippingContentSchema, defaults: SHIPPING_DEFAULTS },
   catalogue: { schema: catalogueSettingsSchema, defaults: CATALOGUE_SETTINGS_DEFAULTS },
+  shop: { schema: shopContentSchema, defaults: SHOP_DEFAULTS },
 } as const;
 
 export type PageSlug = keyof typeof PAGE_SCHEMAS;

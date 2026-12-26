@@ -108,7 +108,7 @@ export default function Nav({ user, collections }: { user: CurrentUser | null; c
       >
         <div className="nav-bar">
           {/* Wordmark */}
-          <Link to="/shop" onClick={close} className="no-underline shrink-0">
+          <Link to="/" onClick={close} className="no-underline shrink-0">
             <div className="nav-wordmark" style={{ fontFamily: DISPLAY, color: C.cream, fontWeight: 500, lineHeight: 1.05, letterSpacing: '-0.01em' }}>
               AdeClassics
             </div>

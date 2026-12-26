@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { C, UI, DISPLAY, label } from "../../tokens";
 import { updatePageContent } from "@/server/content-actions";
 import { uploadProductImage } from "@/server/product-image-actions";
-import type { HomeContent, HeroSlide, AboutContent, ShippingContent, CatalogueSettings } from "@/server/content-schema";
+import type { HomeContent, HeroSlide, AboutContent, ShippingContent, CatalogueSettings, ShopContent, ShopPromoSlide } from "@/server/content-schema";
 import type { StripePayoutSummary } from "@/server/stripe-payouts";
 
 // ── Shared primitives ────────────────────────────────────────────────────────
@@ -1580,11 +1580,188 @@ function TabCatalogue({ initial }: { initial: CatalogueSettings }) {
   );
 }
 
+// ── Shop Page tab ────────────────────────────────────────────────────────────
+
+function TabShopPage({ initial }: { initial: ShopContent }) {
+  const [slides, setSlides] = useState<ShopPromoSlide[]>(initial.promos);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  function patchSlide(id: string, patch: Partial<ShopPromoSlide>) {
+    setSlides(list => list.map(s => (s.id === id ? { ...s, ...patch } : s)));
+  }
+
+  function addSlide() {
+    setSlides(list => [
+      ...list,
+      {
+        id: `promo-${Date.now()}`,
+        badge: '',
+        text: '',
+        subtext: '',
+        ctaLabel: 'Shop now',
+        ctaHref: '/shop',
+        imageUrl: 'https://images.unsplash.com/photo-1763823133159-c6f8ec380e33?w=1800&h=1100&fit=crop&auto=format',
+        productTitle: '',
+      },
+    ]);
+  }
+
+  function removeSlide(id: string) {
+    setSlides(list => list.filter(s => s.id !== id));
+  }
+
+  function moveSlide(id: string, direction: -1 | 1) {
+    setSlides(list => {
+      const i = list.findIndex(s => s.id === id);
+      const j = i + direction;
+      if (i < 0 || j < 0 || j >= list.length) return list;
+      const next = [...list];
+      [next[i], next[j]] = [next[j], next[i]];
+      return next;
+    });
+  }
+
+  async function save() {
+    setSaving(true);
+    setError(null);
+    const result = await updatePageContent('shop', { promos: slides });
+    setSaving(false);
+    if (result.ok) {
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2600);
+    } else if ('unreachable' in result && result.unreachable) {
+      setError('Could not reach the database — nothing was saved. Try again in a moment.');
+    } else {
+      setError('Some fields could not be saved — check every slide has a headline and a complete image URL.');
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-5">
+      <SectionCard>
+        <div className="flex items-center justify-between gap-4 mb-5 flex-wrap">
+          <div className="font-semibold" style={{ fontSize: "0.78rem", color: C.charcoal }}>
+            Promotional Carousel
+          </div>
+          <span style={{ fontSize: "0.68rem", color: "rgba(43,35,32,0.45)", fontFamily: UI }}>
+            {slides.length} slide{slides.length !== 1 ? 's' : ''} — appears at the top of the shop page
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          {slides.map((slide, i) => (
+            <div
+              key={slide.id}
+              className="rounded-lg p-4"
+              style={{
+                border: "1px solid rgba(43,35,32,0.12)",
+                backgroundColor: "rgba(43,35,32,0.015)",
+              }}
+            >
+              <div className="flex items-center justify-between mb-[0.875rem]">
+                <span className="font-semibold uppercase tracking-[0.1em]" style={{ fontSize: "0.7rem", color: "rgba(43,35,32,0.45)" }}>
+                  Slide {i + 1}
+                </span>
+                <div className="flex gap-1">
+                  <SlideIconButton label={`Move slide ${i + 1} up`} disabled={i === 0} onClick={() => moveSlide(slide.id, -1)}>↑</SlideIconButton>
+                  <SlideIconButton label={`Move slide ${i + 1} down`} disabled={i === slides.length - 1} onClick={() => moveSlide(slide.id, 1)}>↓</SlideIconButton>
+                  <SlideIconButton label={`Remove slide ${i + 1}`} disabled={false} danger onClick={() => removeSlide(slide.id)}>×</SlideIconButton>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-[0.75rem]">
+                <div className="rg-2">
+                  <div>
+                    <FieldLabel>Badge Text</FieldLabel>
+                    <Input value={slide.badge} onChange={v => patchSlide(slide.id, { badge: v })} placeholder="e.g. 20% off" />
+                  </div>
+                  <div>
+                    <FieldLabel>Product Title (optional)</FieldLabel>
+                    <Input value={slide.productTitle} onChange={v => patchSlide(slide.id, { productTitle: v })} placeholder="e.g. Gobi Fila Cap" />
+                  </div>
+                </div>
+                <div>
+                  <FieldLabel>Headline</FieldLabel>
+                  <Input value={slide.text} onChange={v => patchSlide(slide.id, { text: v })} placeholder="Main promo text" />
+                </div>
+                <div>
+                  <FieldLabel>Description</FieldLabel>
+                  <Textarea value={slide.subtext} onChange={v => patchSlide(slide.id, { subtext: v })} rows={2} placeholder="Supporting text with promo code details..." />
+                </div>
+                <div className="rg-2">
+                  <div>
+                    <FieldLabel>CTA Button Label</FieldLabel>
+                    <Input value={slide.ctaLabel} onChange={v => patchSlide(slide.id, { ctaLabel: v })} placeholder="e.g. Shop now" />
+                  </div>
+                  <div>
+                    <FieldLabel>CTA Link</FieldLabel>
+                    <Input value={slide.ctaHref} onChange={v => patchSlide(slide.id, { ctaHref: v })} placeholder="e.g. /shop or /collections/fila-to-wuyi" />
+                  </div>
+                </div>
+                <div>
+                  <FieldLabel>Price (CAD, optional)</FieldLabel>
+                  <Input
+                    value={slide.productPriceCad !== undefined ? String(slide.productPriceCad) : ''}
+                    onChange={v => {
+                      const n = parseFloat(v);
+                      patchSlide(slide.id, { productPriceCad: isNaN(n) ? undefined : n });
+                    }}
+                    placeholder="e.g. 89.99"
+                    type="number"
+                  />
+                </div>
+                <Dropzone
+                  label="Slide Image"
+                  hint="JPG / PNG / WebP · 1800×1100px recommended"
+                  wide
+                  value={slide.imageUrl}
+                  onChange={v => patchSlide(slide.id, { imageUrl: v })}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={addSlide}
+          className="mt-4 w-full py-3 cursor-pointer rounded-lg"
+          style={{
+            border: "2px dashed rgba(43,35,32,0.15)",
+            backgroundColor: "transparent",
+            color: "rgba(43,35,32,0.45)",
+            fontFamily: UI,
+            fontSize: "0.78rem",
+            fontWeight: 500,
+          }}
+        >
+          + Add Slide
+        </button>
+      </SectionCard>
+
+      {error && <p className="mb-0" style={{ fontSize: '0.72rem', color: C.maroon, fontFamily: UI }}>{error}</p>}
+
+      <div>
+        <button
+          onClick={save}
+          disabled={saving}
+          className="cursor-pointer rounded-md px-5 py-[0.55rem] border-none"
+          style={{ fontFamily: UI, fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.04em', backgroundColor: C.charcoal, color: C.cream, opacity: saving ? 0.6 : 1 }}
+        >
+          {saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save Changes'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // ── Sub-nav tabs ──────────────────────────────────────────────────────────────
 
 const TABS = [
   "Store Profile",
   "Homepage Content",
+  "Shop Page",
   "About Page",
   "Catalogue",
   "Shipping & Delivery",
@@ -1597,7 +1774,7 @@ type Tab = (typeof TABS)[number];
 
 // ── Page root ─────────────────────────────────────────────────────────────────
 
-export default function ConsoleSettings({ homeContent, aboutContent, shippingContent, catalogueSettings, payouts }: { homeContent: HomeContent; aboutContent: AboutContent; shippingContent: ShippingContent; catalogueSettings: CatalogueSettings; payouts: StripePayoutSummary }) {
+export default function ConsoleSettings({ homeContent, aboutContent, shippingContent, catalogueSettings, shopContent, payouts }: { homeContent: HomeContent; aboutContent: AboutContent; shippingContent: ShippingContent; catalogueSettings: CatalogueSettings; shopContent: ShopContent; payouts: StripePayoutSummary }) {
   const [activeTab, setActiveTab] = useState<Tab>("Store Profile");
 
   return (
@@ -1664,6 +1841,7 @@ export default function ConsoleSettings({ homeContent, aboutContent, shippingCon
       <div className="flex-1 overflow-y-auto min-w-0 settings-content">
         {activeTab === "Store Profile" && <TabStoreProfile />}
         {activeTab === "Homepage Content" && <TabHomepageContent initial={homeContent} />}
+        {activeTab === "Shop Page" && <TabShopPage initial={shopContent} />}
         {activeTab === "About Page" && <TabAboutContent initial={aboutContent} />}
         {activeTab === "Catalogue" && <TabCatalogue initial={catalogueSettings} />}
         {activeTab === "Shipping & Delivery" && <TabShipping initial={shippingContent} />}

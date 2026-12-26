@@ -1,5 +1,6 @@
 import Shop from '@/views/Shop';
 import { colorsOf, listCollections, listProducts } from '@/server/catalogue';
+import { getPageContent } from '@/server/content';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -8,16 +9,15 @@ export const metadata: Metadata = {
 };
 
 /**
- * Two round trips, run in sequence.
+ * Three sequential round trips (Neon cold-start safe).
  *
- * Neon's driver opens a socket per query, and firing several at once against a
- * sleeping compute makes a cold start more likely to fail than warming one
- * connection and reusing it. Colours are derived from the products already
- * loaded rather than asked for separately.
+ * Colours are derived from the products already loaded rather than asked for
+ * separately.
  */
 export default async function Page() {
   const products = await listProducts();
   const collections = await listCollections();
+  const shopContent = await getPageContent('shop');
 
-  return <Shop products={products} collections={collections} colors={colorsOf(products)} />;
+  return <Shop products={products} collections={collections} colors={colorsOf(products)} shopContent={shopContent} />;
 }

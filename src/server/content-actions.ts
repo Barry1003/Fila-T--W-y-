@@ -10,6 +10,7 @@ const AFFECTED_PATHS: Record<PageSlug, string[]> = {
   about: ['/about'],
   shipping: ['/cart', '/checkout', '/shop'],
   catalogue: ['/shop', '/'],
+  shop: ['/shop'],
 };
 
 /**
