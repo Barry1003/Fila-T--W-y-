@@ -345,15 +345,10 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
     const total = files.length;
 
     try {
-      // Compress all images client-side before uploading, so they fit within
-      // Vercel's 4.5 MB request limit. Each file is uploaded individually.
-      const uploaded: { url: string }[] = [];
       const errors: string[] = [];
+      let done = 0;
 
-      for (let i = 0; i < total; i++) {
-        const file = files[i];
-        setUploadStatus(`Compressing ${i + 1} of ${total}…`);
-
+      async function processOne(file: File, i: number) {
         let compressed: File;
         try {
           const result = await compressImage(file);
@@ -365,17 +360,14 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
           }
         } catch {
           errors.push(`${file.name}: could not compress.`);
-          continue;
+          return;
         }
-
-        setUploadStatus(`Uploading ${i + 1} of ${total}…`);
 
         const data = new FormData();
         data.set("file", compressed);
         try {
           const res = await uploadProductImage(data);
           if (res.ok) {
-            uploaded.push({ url: res.url });
             setImages(imgs => [
               ...imgs,
               {
@@ -392,7 +384,21 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
         } catch {
           errors.push(`${file.name}: upload failed.`);
         }
+        done++;
+        setUploadStatus(`Uploaded ${done} of ${total}…`);
       }
+
+      // Process up to 3 images concurrently to cut wall-clock time while
+      // staying within Vercel's concurrent connection limits.
+      const CONCURRENCY = 3;
+      const pending = files.map((f, i) => () => processOne(f, i));
+      const active: Promise<void>[] = [];
+      for (const start of pending) {
+        const p = start().then(() => { active.splice(active.indexOf(p), 1); });
+        active.push(p);
+        if (active.length >= CONCURRENCY) await Promise.race(active);
+      }
+      await Promise.all(active);
 
       if (errors.length > 0) {
         setUploadError(

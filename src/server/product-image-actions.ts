@@ -42,15 +42,19 @@ export async function uploadProductImage(formData: FormData): Promise<UploadResu
 
   try {
     const original = Buffer.from(await file.arrayBuffer());
-    // Store a display-sized image, rather than sending an entire camera file to
-    // every storefront visitor. Animated GIFs keep their original frames.
-    const optimized = file.type === 'image/gif' ? null : await sharp(original)
+    const safeName = file.name?.replace(/[^\w.\-]+/g, '_') || 'upload';
+
+    // Skip Sharp when the client already compressed to WebP — the client-side
+    // compressor targets 1920px / WebP 85%, so re-encoding gains almost nothing
+    // and costs 1-2s of serverless CPU per image.
+    const skipSharp = file.type === 'image/webp' || file.type === 'image/gif';
+
+    const optimized = skipSharp ? null : await sharp(original)
       .rotate()
       .resize({ width: 1800, height: 1800, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 82 })
       .toBuffer();
     const buffer = optimized && optimized.length < original.length ? optimized : original;
-    const safeName = file.name?.replace(/[^\w.\-]+/g, '_') || 'upload';
     const uploadName = buffer === optimized ? safeName.replace(/\.[^.]+$/, '') + '.webp' : safeName;
     const created = await getStorage().createFile(
       PRODUCT_BUCKET_ID,
