@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { Link, useNavigate } from '@/lib/router';
 import { saveProduct, createCategory } from '@/server/product-actions';
 import { uploadProductImage } from '@/server/product-image-actions';
+import { compressImage, formatSize } from '@/lib/compress-image';
 import { PRODUCT_TAGS, TAG_LABELS } from '@/server/product-schema';
 import type { CategoryOption, ProductForEdit } from '@/server/catalogue';
 import { C, UI } from "../../tokens";
@@ -279,6 +280,7 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
   );
   const [imageDraft, setImageDraft] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState("");
   const [uploadError, setUploadError] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -325,9 +327,8 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
     let files = fileList ? Array.from(fileList).filter(f => f.type.startsWith("image/")) : [];
     if (files.length === 0) return;
     setUploadError("");
+    setUploadStatus("");
 
-    // A product holds at most MAX_IMAGES; trim the batch to the free slots so we
-    // never upload photos the save would then reject.
     const remaining = MAX_IMAGES - images.length;
     if (remaining <= 0) {
       setUploadError(`You can add up to ${MAX_IMAGES} images. Remove one to add more.`);
@@ -341,46 +342,68 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
     }
 
     setUploading(true);
-    try {
-      // Upload every selected file, independently — one failure no longer stops
-      // the rest, and each success is added as it lands.
-      const results = await Promise.all(
-        files.map(async file => {
-          const data = new FormData();
-          data.set("file", file);
-          try {
-            return await uploadProductImage(data);
-          } catch {
-            return { ok: false as const, message: "Upload failed." };
-          }
-        })
-      );
+    const total = files.length;
 
-      const uploaded = results.filter((r): r is { ok: true; url: string } => r.ok);
-      if (uploaded.length > 0) {
-        setImages(imgs => [
-          ...imgs,
-          ...uploaded.map((r, i) => ({
-            id: `i${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
-            url: r.url,
-            color: "",
-            focalX: 50,
-            focalY: 50,
-          })),
-        ]);
+    try {
+      // Compress all images client-side before uploading, so they fit within
+      // Vercel's 4.5 MB request limit. Each file is uploaded individually.
+      const uploaded: { url: string }[] = [];
+      const errors: string[] = [];
+
+      for (let i = 0; i < total; i++) {
+        const file = files[i];
+        setUploadStatus(`Compressing ${i + 1} of ${total}…`);
+
+        let compressed: File;
+        try {
+          const result = await compressImage(file);
+          compressed = result.file;
+          if (result.wasCompressed) {
+            console.log(
+              `[upload] compressed ${file.name}: ${formatSize(result.originalSize)} → ${formatSize(result.compressedSize)}`
+            );
+          }
+        } catch {
+          errors.push(`${file.name}: could not compress.`);
+          continue;
+        }
+
+        setUploadStatus(`Uploading ${i + 1} of ${total}…`);
+
+        const data = new FormData();
+        data.set("file", compressed);
+        try {
+          const res = await uploadProductImage(data);
+          if (res.ok) {
+            uploaded.push({ url: res.url });
+            setImages(imgs => [
+              ...imgs,
+              {
+                id: `i${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+                url: res.url,
+                color: "",
+                focalX: 50,
+                focalY: 50,
+              },
+            ]);
+          } else {
+            errors.push(`${file.name}: ${res.message}`);
+          }
+        } catch {
+          errors.push(`${file.name}: upload failed.`);
+        }
       }
 
-      const firstFail = results.find(r => !r.ok) as { ok: false; message: string } | undefined;
-      const failed = results.length - uploaded.length;
-      if (firstFail) {
+      if (errors.length > 0) {
         setUploadError(
-          `${failed} of ${results.length} image${results.length > 1 ? "s" : ""} could not be uploaded — ${firstFail.message}${trimmedNote}`
+          `${errors.length} of ${total} image${total > 1 ? "s" : ""} failed — ${errors[0]}${trimmedNote}`
         );
       } else if (trimmedNote) {
         setUploadError(trimmedNote.trim());
       }
     } finally {
       setUploading(false);
+      setUploadStatus("");
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
   }
@@ -728,7 +751,7 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
                 letterSpacing: "0.01em",
               }}
             >
-              {saving ? "Saving…" : uploading ? "Uploading images…" : isEdit ? "Save Changes" : "Save Product"}
+              {saving ? "Saving…" : uploading ? (uploadStatus || "Processing images…") : isEdit ? "Save Changes" : "Save Product"}
             </button>
             {/* Saving as a draft is the same save with a different status, so
                 the two buttons cannot drift apart. */}
@@ -847,10 +870,12 @@ export default function ConsoleProductForm({ product, categories, knownColors }:
             >
               <UploadIcon size={22} />
               <span style={{ fontSize: "0.75rem", fontWeight: 500 }}>
-                {uploading ? "Uploading…" : dragOver ? "Drop to upload" : "Upload images — click or drag & drop"}
+                {uploading ? (uploadStatus || "Processing…") : dragOver ? "Drop to upload" : "Upload images — click or drag & drop"}
               </span>
               <span style={{ fontSize: "0.63rem", color: "rgba(43,35,32,0.4)" }}>
-                Select or drop several at once · JPG, PNG, WEBP, GIF, AVIF · up to 10 MB each
+                {uploading
+                  ? "Images are compressed automatically before upload"
+                  : "Select or drop several at once · JPG, PNG, WEBP, GIF, AVIF"}
               </span>
             </button>
 

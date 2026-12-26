@@ -41,6 +41,7 @@ export const ALL_PRODUCTS: Product[] = [
  *
  * Some categories are deliberately empty — the shop stocks no Shisha or Senator
  * caps yet, but they are part of the line and the console can fill them.
+ * Footwears covers pam slippers, half shoes and other footwear.
  */
 export interface Collection {
   slug: string;
@@ -59,18 +60,18 @@ export const COLLECTIONS: Collection[] = [
     categories: ['Fila Gobi', 'Abetiaja', 'Shisha', 'Fila Senator'],
   },
   {
-    slug: 'gele-ipele',
-    name: 'Gele & Ipele',
-    tagline: 'Headwraps and shoulder drapes',
-    blurb: 'Starched Gele that holds its shape through a whole ceremony, and Ipele drapes woven to fall the way you want them to.',
-    categories: ['Gele', 'Ipele'],
+    slug: 'footwears',
+    name: 'Footwears',
+    tagline: 'Pam slippers & half shoes',
+    blurb: 'Comfort that carries you all day. Handcrafted pam slippers and half shoes designed with premium materials and traditional craftsmanship.',
+    categories: ['Pam Slippers', 'Half Shoes', 'Shoes'],
   },
   {
     slug: 'pre-order',
     name: 'Pre-Order',
     tagline: 'Made to order',
-    blurb: 'Kaftans, slippers, roundnecks and shoes cut to your measurements. Allow five to seven working days before dispatch.',
-    categories: ['Kaftan', 'Pam Slippers', 'Roundneck', 'Shoes', 'Trousers', 'Accessories'],
+    blurb: 'Kaftans, roundnecks and trousers cut to your measurements. Allow five to seven working days before dispatch.',
+    categories: ['Kaftan', 'Roundneck', 'Trousers', 'Accessories'],
   },
 ];
 

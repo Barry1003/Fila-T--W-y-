@@ -10,9 +10,7 @@ import {
   ORDERS, OWNER, OWNER_ADDRESSES, OWNER_CARDS, PRODUCT_ALIASES, REVIEWS, WISHLIST_TITLES,
 } from './seed-data.js';
 
-if (typeof globalThis.WebSocket === 'undefined') {
-  neonConfig.webSocketConstructor = ws;
-}
+neonConfig.webSocketConstructor = ws;
 
 // The Neon driver is built for the pooled endpoint, so this uses DATABASE_URL
 // rather than the direct URL that Prisma Migrate needs.

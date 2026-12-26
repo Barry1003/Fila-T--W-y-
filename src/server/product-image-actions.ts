@@ -17,7 +17,10 @@ export type UploadResult =
   | { ok: true; url: string }
   | { ok: false; message: string };
 
-const MAX_BYTES = 10 * 1024 * 1024;
+// Vercel serverless functions accept at most 4.5 MB per request. Keep the
+// limit comfortably below that so the error message comes from us, not an
+// opaque HTTP 413 from the platform.
+const MAX_BYTES = 4 * 1024 * 1024;
 const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
 
 export async function uploadProductImage(formData: FormData): Promise<UploadResult> {
@@ -31,7 +34,7 @@ export async function uploadProductImage(formData: FormData): Promise<UploadResu
     return { ok: false, message: 'No file received. Please choose an image.' };
   }
   if (file.size > MAX_BYTES) {
-    return { ok: false, message: 'That image is over 10 MB. Please use a smaller file.' };
+    return { ok: false, message: 'That image is over 4 MB. Try a smaller file, or use JPG/WebP format.' };
   }
   if (file.type && !ALLOWED.includes(file.type)) {
     return { ok: false, message: 'Unsupported format. Use JPG, PNG, WEBP, GIF or AVIF.' };

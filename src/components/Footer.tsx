@@ -36,11 +36,10 @@ export default function Footer() {
             <div className="mb-[1.375rem]" style={{ ...label, color: C.gold, fontSize: '0.595rem', letterSpacing: '0.15em' }}>Shop</div>
             {[
               { label: 'Filà', href: '/shop?q=fila' },
-              { label: 'Gele', href: '/shop?q=gele' },
-              { label: 'Ipele', href: '/shop?q=ipele' },
-              { label: 'Kaftan', href: '/shop?q=kaftan' },
-              { label: 'Shoes', href: '/shop?q=shoes' },
               { label: 'Pam Slippers', href: '/shop?q=pam%20slippers' },
+              { label: 'Half Shoes', href: '/shop?q=half%20shoes' },
+              { label: 'Shoes', href: '/shop?q=shoes' },
+              { label: 'Kaftan', href: '/shop?q=kaftan' },
               { label: 'Accessories', href: '/shop?q=accessories' }
             ].map(l => (
               <a key={l.label} href={l.href} className="block no-underline mb-2.5" style={{ color: 'rgba(250,246,240,0.65)', fontSize: '0.875rem', lineHeight: 1.5, fontFamily: UI }}>{l.label}</a>
