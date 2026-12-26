@@ -297,7 +297,7 @@ export default function Home({ content, products, collections }: HomeProps) {
   const tiles = collections.flatMap(collection =>
     collection.categories.flatMap(name => {
       const first = products.find(p => p.category === name);
-      return first ? [{ name, letter: name[0], imageUrl: first.imageUrl, href: `/collections/${collection.slug}` }] : [];
+      return first ? [{ name, letter: name[0], imageUrl: first.imageUrl, href: `/collections/${collection.slug}#${name.replace(/\s+/g, '-').toLowerCase()}` }] : [];
     })
   );
 

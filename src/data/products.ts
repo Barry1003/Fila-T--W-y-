@@ -21,9 +21,9 @@ export const ALL_PRODUCTS: Product[] = [
   { id:  5, category: 'Gele',         tag: 'NEW',           title: 'Damask Gele — Teal & Coral',        cadNum: 120, ngnNum:  59600, img: 'photo-1655215081879-0ac1f535b575', colors: ['Teal'],     sizes: ['One Size'],                   inStock: true  },
   { id:  6, category: 'Ipele',        tag: 'NEW',           title: 'Ọjọ Ipele — Crimson Drape',         cadNum:  78, ngnNum:  38750, img: 'photo-1760086626077-55da1cb1ecb3', colors: ['Crimson'],  sizes: ['One Size'],                   inStock: true  },
   { id:  7, category: 'Ipele',        tag: 'MADE TO ORDER', title: 'Adire Ipele — Indigo Tie-Dye',      cadNum:  92, ngnNum:  45700, img: 'photo-1542727284-f84ef8478587',   colors: ['Indigo'],   sizes: ['One Size'],                   inStock: true  },
-  { id:  8, category: 'Kaftan',       tag: 'MADE TO ORDER', title: 'Embroidered Agbada Kaftan',         cadNum: 310, ngnNum: 153950, img: 'photo-1765910083971-aa0e3688be46', colors: ['Gold'],     sizes: ['S','M','L','XL','2XL'],       inStock: true  },
-  { id:  9, category: 'Kaftan',       tag: 'NEW',           title: 'Aso-oke Senator Kaftan — Maroon',   cadNum: 245, ngnNum: 121750, img: 'photo-1661332306744-70f9ed1a7f40', colors: ['Maroon'],   sizes: ['S','M','L','XL'],             inStock: true  },
-  { id: 10, category: 'Kaftan',       tag: 'NEW',           title: 'Adire Boubou — Cream & Indigo',     cadNum: 195, ngnNum:  96850, img: 'photo-1758539197604-146e8bbf19dc', colors: ['Cream'],    sizes: ['M','L','XL'],                 inStock: true  },
+  { id:  8, category: 'Kaftan & Agbada',       tag: 'MADE TO ORDER', title: 'Embroidered Agbada Kaftan',         cadNum: 310, ngnNum: 153950, img: 'photo-1765910083971-aa0e3688be46', colors: ['Gold'],     sizes: ['S','M','L','XL','2XL'],       inStock: true  },
+  { id:  9, category: 'Kaftan & Agbada',       tag: 'NEW',           title: 'Aso-oke Senator Kaftan — Maroon',   cadNum: 245, ngnNum: 121750, img: 'photo-1661332306744-70f9ed1a7f40', colors: ['Maroon'],   sizes: ['S','M','L','XL'],             inStock: true  },
+  { id: 10, category: 'Kaftan & Agbada',       tag: 'NEW',           title: 'Adire Boubou — Cream & Indigo',     cadNum: 195, ngnNum:  96850, img: 'photo-1758539197604-146e8bbf19dc', colors: ['Cream'],    sizes: ['M','L','XL'],                 inStock: true  },
   { id: 11, category: 'Trousers',     tag: 'NEW',           title: 'Tailored Yoruba Trouser Set',       cadNum: 195, ngnNum:  96850, img: 'photo-1661332360810-28aa035f14db', colors: ['Charcoal'], sizes: ['28','30','32','34','36'],      inStock: true  },
   { id: 12, category: 'Roundneck',    tag: 'SOLD OUT',      title: 'Adire Roundneck — Indigo',          cadNum: 125, ngnNum:  62000, img: 'photo-1632948056627-41482f69c38c', colors: ['Indigo'],   sizes: ['S','M','L','XL'],             inStock: false },
   { id: 13, category: 'Roundneck',    tag: 'NEW',           title: 'Batik Roundneck — Rust & Cream',    cadNum: 110, ngnNum:  54650, img: 'photo-1666974931330-9b5bcc541347', colors: ['Rust'],     sizes: ['S','M','L','XL','2XL'],       inStock: true  },
@@ -36,8 +36,9 @@ export const ALL_PRODUCTS: Product[] = [
 
 /**
  * Categories hang off a collection, which is what shoppers browse by. Filà tó
- * Wüyí is the cap line, Pre-Order covers made-to-order tailoring and
- * accessories, and Gele & Ipele covers the women's pieces.
+ * Wüyí is the cap line (incl. Bead & Stone Fila), Pre-Order covers
+ * made-to-order tailoring (Kaftan & Agbada, roundnecks, trousers) and
+ * accessories.
  *
  * Some categories are deliberately empty — the shop stocks no Shisha or Senator
  * caps yet, but they are part of the line and the console can fill them.
@@ -57,7 +58,7 @@ export const COLLECTIONS: Collection[] = [
     name: 'Filà tó Wüyí',
     tagline: 'The cap line',
     blurb: 'Hand-blocked Yoruba caps in Aso-oke, velvet and brocade — shaped on wooden blocks the way Yoruba cap-makers have done for two centuries.',
-    categories: ['Fila Gobi', 'Abetiaja', 'Shisha', 'Fila Senator'],
+    categories: ['Fila Gobi', 'Abetiaja', 'Bead & Stone Fila', 'Shisha', 'Fila Senator'],
   },
   {
     slug: 'footwears',
@@ -71,7 +72,7 @@ export const COLLECTIONS: Collection[] = [
     name: 'Pre-Order',
     tagline: 'Made to order',
     blurb: 'Kaftans, roundnecks and trousers cut to your measurements. Allow five to seven working days before dispatch.',
-    categories: ['Kaftan', 'Roundneck', 'Trousers', 'Accessories'],
+    categories: ['Kaftan & Agbada', 'Roundneck', 'Trousers', 'Accessories'],
   },
 ];
 

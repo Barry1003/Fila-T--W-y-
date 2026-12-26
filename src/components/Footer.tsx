@@ -39,7 +39,7 @@ export default function Footer() {
               { label: 'Pam Slippers', href: '/shop?q=pam%20slippers' },
               { label: 'Half Shoes', href: '/shop?q=half%20shoes' },
               { label: 'Shoes', href: '/shop?q=shoes' },
-              { label: 'Kaftan', href: '/shop?q=kaftan' },
+              { label: 'Kaftan & Agbada', href: '/shop?q=kaftan' },
               { label: 'Accessories', href: '/shop?q=accessories' }
             ].map(l => (
               <a key={l.label} href={l.href} className="block no-underline mb-2.5" style={{ color: 'rgba(250,246,240,0.65)', fontSize: '0.875rem', lineHeight: 1.5, fontFamily: UI }}>{l.label}</a>
