@@ -242,14 +242,14 @@ export default function Nav({ user, collections }: { user: CurrentUser | null; c
 
         <div className="nav-drawer-panel" id="nav-mobile-panel" role="dialog" aria-modal="true" aria-label="Menu" inert={!menuOpen}>
           <div className="nav-drawer-head">
-            <div>
+            <Link to="/" onClick={close} className="no-underline">
               <div style={{ fontFamily: DISPLAY, fontSize: '1.2rem', color: C.cream, fontWeight: 500, lineHeight: 1.1 }}>
                 AdeClassics
               </div>
               <div className="mt-[3px]" style={{ ...label, color: C.gold, fontSize: '0.53rem', letterSpacing: '0.15em' }}>
                 Timeless Elegance
               </div>
-            </div>
+            </Link>
             <button onClick={close} className="nav-drawer-close" aria-label="Close menu">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
                 <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
