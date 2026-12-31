@@ -77,15 +77,43 @@ export default async function Page({ params }: Params) {
   const reviews = await listProductReviews(product.id);
   const shippingContent = await getPageContent('shipping');
 
+  const base = siteUrl();
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    description: product.description || `${product.title} from AdeClassics`,
+    image: product.imageUrl,
+    url: `${base}/product/${product.slug}`,
+    brand: { '@type': 'Brand', name: 'AdeClassics' },
+    offers: {
+      '@type': 'Offer',
+      price: product.priceCad,
+      priceCurrency: 'CAD',
+      availability: product.tag === 'SOLD OUT' ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+      url: `${base}/product/${product.slug}`,
+    },
+    ...(reviews.average > 0 && {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: reviews.average,
+        reviewCount: reviews.count,
+      },
+    }),
+  };
+
   return (
-    <Product
-      product={product}
-      related={related}
-      inWishlist={inWishlist}
-      signedIn={Boolean(user)}
-      reviews={reviews}
-      shareBaseUrl={siteUrl()}
-      shippingContent={shippingContent}
-    />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Product
+        product={product}
+        related={related}
+        inWishlist={inWishlist}
+        signedIn={Boolean(user)}
+        reviews={reviews}
+        shareBaseUrl={base}
+        shippingContent={shippingContent}
+      />
+    </>
   );
 }

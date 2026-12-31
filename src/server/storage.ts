@@ -20,8 +20,8 @@ import { adminClient } from './appwrite-server';
 export const PRODUCT_BUCKET_ID =
   process.env.APPWRITE_PRODUCT_BUCKET_ID?.trim() || '6aa8e299001777251a0f';
 
-const endpoint = process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT;
-const projectId = process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID;
+const endpoint = process.env.APPWRITE_ENDPOINT;
+const projectId = process.env.APPWRITE_PROJECT_ID;
 
 export function getStorage() {
   return new Storage(adminClient());

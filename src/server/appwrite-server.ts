@@ -9,8 +9,8 @@ import { Client, Users } from 'node-appwrite';
  * called from the browser.
  */
 
-const endpoint = process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT;
-const projectId = process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID;
+const endpoint = process.env.APPWRITE_ENDPOINT;
+const projectId = process.env.APPWRITE_PROJECT_ID;
 
 function baseClient() {
   if (!endpoint || !projectId) {

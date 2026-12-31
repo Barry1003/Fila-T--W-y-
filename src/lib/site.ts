@@ -21,5 +21,5 @@ export function siteUrl(): string {
   const prod = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (prod) return `https://${prod.replace(/\/+$/, '')}`;
 
-  return 'https://fila-t-w-y.vercel.app';
+  return 'https://adeclassics.com';
 }
