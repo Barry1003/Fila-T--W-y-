@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { Link } from '@/lib/router';
 import { C, DISPLAY, UI, label } from '../tokens';
+import { submitHelpForm } from '@/server/help-actions';
 
 type FaqItem = { id: string; q: string; a: string };
 type FaqSection = { id: string; title: string; icon: React.ReactNode; items: FaqItem[] };
@@ -126,6 +127,8 @@ export default function Help() {
   const [orderNum, setOrderNum] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [pending, startTransition] = useTransition();
 
   const toggle = (id: string) => {
     setOpenItems(prev => {
@@ -271,7 +274,15 @@ export default function Help() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={e => { e.preventDefault(); if (name && email && message) setSent(true); }} className="flex flex-col gap-4">
+                <form onSubmit={e => {
+                  e.preventDefault();
+                  setError('');
+                  startTransition(async () => {
+                    const result = await submitHelpForm({ name, email, orderNumber: orderNum, body: message });
+                    if (result.ok) setSent(true);
+                    else setError(result.message);
+                  });
+                }} className="flex flex-col gap-4">
                   <div className="rg-2 grid grid-cols-2 gap-4">
                     <div>
                       <label className="block mb-[0.4rem]" style={{ ...label, fontSize: '0.64rem', color: 'rgba(43,35,32,0.5)' }}>Name</label>
@@ -327,8 +338,12 @@ export default function Help() {
                       onBlur={e => (e.target.style.borderColor = 'rgba(43,35,32,0.15)')}
                     />
                   </div>
+                  {error && (
+                    <p style={{ fontFamily: UI, fontSize: '0.85rem', color: '#c0392b', margin: 0 }}>{error}</p>
+                  )}
                   <button
                     type="submit"
+                    disabled={pending}
                     className="rounded-[7px] py-3 px-6 cursor-pointer"
                     style={{
                       ...label,
@@ -337,11 +352,12 @@ export default function Help() {
                       border: 'none',
                       fontSize: '0.68rem',
                       transition: 'opacity 0.15s',
+                      opacity: pending ? 0.6 : 1,
                     }}
-                    onMouseEnter={e => (e.currentTarget.style.opacity = '0.85')}
-                    onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
+                    onMouseEnter={e => { if (!pending) e.currentTarget.style.opacity = '0.85'; }}
+                    onMouseLeave={e => { if (!pending) e.currentTarget.style.opacity = '1'; }}
                   >
-                    Send Message
+                    {pending ? 'Sending…' : 'Send Message'}
                   </button>
                 </form>
               )}
